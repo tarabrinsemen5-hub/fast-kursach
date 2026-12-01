@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* на телефонах вместо 3D-сцены показываем лёгкую картинку */
+if (matchMedia('(max-width: 600px), (pointer: coarse) and (max-width: 1024px)').matches && !location.search.includes('3d')) document.documentElement.classList.add('mob-static');
+</script>
+<link rel="preload" as="image" href="/assets/hero-mobile.jpg" media="(max-width: 600px)">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808650', 'ym');
+
+    ym(114808650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 <title>Курсовая работа на заказ от 1500 ₽ — быстро, от 3 часов | Курсовая-быстро.рф</title>
 <meta name="description" content="Курсовая работа на заказ для колледжа и вуза: от 1500 ₽, от 3 часов, по вашей методичке. Также индивидуальные проекты, отчёты по практике и дипломы. Предоплата 30%, гарантия до защиты.">
 <meta name="theme-color" content="#0b0b0c">
@@ -173,6 +190,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ready .loader{opacity:0;visibility:hidden}
 .loader-in{font-size:14px;color:var(--dim)}
 .no3d .hero{background:#0a0a0b}
+.mob-static .hero{background:#050506 url(/assets/hero-mobile.jpg) center top/cover no-repeat}
+.mob-static .loader,.mob-static .replay,.mob-static #stage{display:none}
 
 /* секции */
 section{padding-block:96px}
@@ -359,9 +378,11 @@ section[id]{scroll-margin-top:56px}
 .urgent .calc-urg{display:block}
 @media (max-width:1000px){.burger{display:block}}
 @media (max-width:560px){.nav .nav-right .btn{display:none}.rv{padding:18px}}
+.foot-h{margin:18px 0 4px;color:var(--paper);font-weight:600;font-size:14px}.prose table{border-collapse:collapse;width:100%;margin-top:12px}.prose td,.prose th{border:1px solid var(--rule);padding:8px 12px;text-align:left;color:#d8d4ce;font-size:16px}.prose th{color:var(--paper)}.cards-list{display:grid;gap:14px;margin-top:18px}.cards-list a{display:block;padding:20px 22px;background:var(--ink-2);border:1px solid var(--rule);border-left:3px solid var(--red);text-decoration:none!important}.cards-list b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;color:var(--paper)}.cards-list span{color:var(--dim);font-size:15px}
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114808650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <nav class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="logo">Fast<i>Kursach</i></a>
@@ -456,7 +477,7 @@ section[id]{scroll-margin-top:56px}
       </a>
     </div>
     <p class="also">Ещё делаем <b>рефераты, эссе, презентации и речь для защиты</b>. Цену назовёт куратор, сейчас действуют небольшие скидки.</p>
-    <p class="also">Подробнее: <a href="/kursovaya-rabota/"><b>курсовая работа на заказ</b></a> · <a href="/individualnyy-proekt/"><b>индивидуальный проект</b></a> · <a href="/otchet-po-praktike/"><b>отчёт по практике</b></a> · <a href="/diplom-vkr/"><b>диплом и ВКР</b></a></p>
+    <p class="also">Подробнее: <a href="/kursovaya-rabota/"><b>курсовая работа на заказ</b></a> · <a href="/individualnyy-proekt/"><b>индивидуальный проект</b></a> · <a href="/otchet-po-praktike/"><b>отчёт по практике</b></a> · <a href="/diplom-vkr/"><b>купить дипломную работу (ВКР)</b></a> · <a href="/kursovaya-srochno/"><b>курсовая срочно</b></a> · <a href="/proekt-bgk/"><b>проект для студентов БГК</b></a></p>
   </div>
 </section>
 
@@ -642,11 +663,37 @@ section[id]{scroll-margin-top:56px}
       <div>
         <div class="logo">Fast<i>Kursach</i></div>
         <p>Курсовые, ИП, дипломы и отчёты по практике для студентов любых колледжей, вузов и университетов.</p>
+        <p class="foot-h">Услуги</p>
         <nav class="services" aria-label="Услуги">
-          <a href="/kursovaya-rabota/">Курсовая работа на заказ</a>
+          <a href="/kursovaya-rabota/">Курсовая работа</a>
           <a href="/individualnyy-proekt/">Индивидуальный проект</a>
           <a href="/otchet-po-praktike/">Отчёт по практике</a>
-          <a href="/diplom-vkr/">Диплом / ВКР</a>
+          <a href="/kursovaya-srochno/">Курсовая срочно</a>
+          <a href="/proekt-bgk/">Проект для БГК</a>
+          <a href="/diplom-vkr/">Купить дипломную работу (ВКР)</a>
+          <a href="/referat/">Реферат и доклад</a>
+          <a href="/prezentaciya/">Презентация и речь</a>
+          <a href="/kontrolnaya-rabota/">Контрольная и эссе</a>
+          <a href="/kursovaya-biysk/">Курсовая в Бийске</a>
+        </nav>
+        <p class="foot-h">Курсовые по предметам</p>
+        <nav class="services" aria-label="Курсовые по предметам">
+          <a href="/kursovaya-po-menedzhmentu/">Менеджмент</a>
+          <a href="/kursovaya-po-ekonomike/">Экономика</a>
+          <a href="/kursovaya-po-buhuchetu/">Бухучёт</a>
+          <a href="/kursovaya-po-pravu/">Право</a>
+          <a href="/kursovaya-po-pedagogike/">Педагогика</a>
+          <a href="/kursovaya-po-psihologii/">Психология</a>
+          <a href="/kursovaya-po-informatike/">Информатика</a>
+          <a href="/kursovaya-po-tehnologii/">Технология</a>
+          <a href="/kursovaya-po-marketingu/">Маркетинг</a>
+          <a href="/kursovaya-po-sestrinskomu-delu/">Сестринское дело</a>
+        </nav>
+        <p class="foot-h">Статьи</p>
+        <nav class="services" aria-label="Статьи">
+          <a href="/stati/kak-oformit-kursovuyu-po-gost/">Оформление курсовой по ГОСТ</a>
+          <a href="/stati/struktura-individualnogo-proekta/">Структура индивидуального проекта</a>
+          <a href="/stati/kak-napisat-vvedenie-k-kursovoy/">Как написать введение</a>
         </nav>
       </div>
       <div class="links">
@@ -676,7 +723,7 @@ if (location.search.includes('debug')) {
 }
 </script>
 
-<script type="module">
+<script type="text/x-scene" id="scene3d">
 /* ===================================================================
    3D-сцена первого экрана: ночная комната, студент за компьютером,
    Word на мониторе, iPhone на подставке, смена времени суток за окном.
@@ -1864,6 +1911,14 @@ if (location.protocol === 'file:') fromB64();
 else loader.load('assets/Michelle.glb', done, undefined, fromB64);
 requestAnimationFrame(frame);
 </script>
+<script>
+/* 3D-сцена запускается только на компьютерах */
+if (!document.documentElement.classList.contains('mob-static')) {
+  const s = document.createElement('script'); s.type = 'module';
+  s.textContent = document.getElementById('scene3d').textContent;
+  document.body.appendChild(s);
+}
+</script>
 
 <script>
 const CURATOR = 'Revengefs';
@@ -1924,6 +1979,10 @@ addEventListener('scene:phase', e => {
   if (p === 'done') root.classList.add('phase-done');
   if (p === 'type') root.classList.remove('phase-done');
 });
+if (root.classList.contains('mob-static')) {
+  goReady();
+  setTimeout(() => { setNote('done'); root.classList.add('phase-done'); }, 1600);
+}
 let lastClock = '';
 addEventListener('scene:clock', e => { if (e.detail !== lastClock) { lastClock = e.detail; clockEl.textContent = e.detail; } });
 document.getElementById('replay').addEventListener('click', () => { window.__sceneReplay && window.__sceneReplay(); });
