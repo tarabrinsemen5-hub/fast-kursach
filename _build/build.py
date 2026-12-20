@@ -103,14 +103,15 @@ def qform(uid, typ='Курсовая', subject=''):
     return f'''<form class="qform" data-qform novalidate>
   <fieldset class="qf-row"><legend>Что нужно</legend><div class="chips" data-group="type">{t}</div></fieldset>
   <div class="inp"><input id="{uid}-s" name="subject" value="{esc(subject)}" placeholder="Экономика, тема про себестоимость" autocomplete="off"><label for="{uid}-s">Предмет и тема</label></div>
-  <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline">{d}</div></fieldset>
+  <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline">{d}</div><p class="qf-err" id="{uid}-de">Выберите срок, чтобы куратор сразу назвал цену</p></fieldset>
   <div class="inp"><input id="{uid}-c" name="comment" placeholder="Объём, антиплагиат, презентация, речь" autocomplete="off"><label for="{uid}-c">Что ещё важно <small>(можно пропустить)</small></label></div>
   <fieldset class="qf-row qf-contact"><legend>Где вам удобнее ответить</legend><div class="chips" data-group="messenger">{m}</div></fieldset>
-  <div class="inp qf-contact"><input id="{uid}-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text"><label for="{uid}-k">Ваш контакт</label></div>
+  <div class="inp qf-contact"><input id="{uid}-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text" aria-describedby="{uid}-ke"><label for="{uid}-k">Ваш контакт</label><p class="qf-err" id="{uid}-ke">Укажите ник или номер телефона, иначе куратор не сможет ответить</p></div>
   <input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-busy">Отправляем…</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
   <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
   <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
+  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
   <div class="qf-ok" role="status"><div>
     <div class="qf-lead"><div class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Ваша заявка передана куратору</b><p>Ожидайте скорого ответа: куратор напишет вам <span data-where></span>, обычно за 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
     <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
