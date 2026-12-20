@@ -1,0 +1,68 @@
+# Сцена «Готово к утру» для первого экрана: стол у окна на рассвете.
+# Только геометрия и базовые материалы; свет, небо и русские надписи добавляет Blender (_tools/blender/morning.py).
+# Оси: x вправо, y вглубь (к окну), z вверх. Столешница на z = 0, единицы — метры.
+
+# ---------- стол, стена, окно ----------
+desk = box(2.6, 1.3, 0.04) | move(0.3, 0.25, -0.02) | mat("wood", color=(0.10, 0.05, 0.024), roughness=0.5)
+wall = box(3.2, 0.06, 1.7) | move(0.3, 0.93, 0.85)
+  | cut(box(1.0, 0.3, 0.8), at=(0.62, 0.93, 0.66))
+  | mat("wall", color=(0.03, 0.028, 0.03), roughness=0.92)
+frame = box(1.06, 0.07, 0.86) | move(0.62, 0.9, 0.66)
+  | cut(box(1.0, 0.3, 0.8), at=(0.62, 0.9, 0.66))
+  | add(box(0.03, 0.05, 0.8), at=(0.62, 0.9, 0.66))
+  | add(box(1.0, 0.05, 0.03), at=(0.62, 0.9, 0.8))
+  | mat("frame", color=(0.78, 0.77, 0.74), roughness=0.4)
+sill = box(1.16, 0.16, 0.03) | bevel(top_rim, 0.006, segs=3) | move(0.62, 0.84, 0.245) | mat("frame", color=(0.78, 0.77, 0.74), roughness=0.4)
+
+# ---------- будильник: стрелки на 7:00 ----------
+ck = (0.47, 0.34)
+clock_body = cyl(0.056, 0.042, segs=96, axis=y) | bevel(sharp, 0.004, segs=3) | move(0.47, 0.34, 0.084)
+  | mat("clock_red", color=(0.55, 0.03, 0.035), metallic=0.3, roughness=0.3)
+clock_face = cyl(0.047, 0.004, segs=96, axis=y) | move(0.47, 0.318, 0.084) | mat("clock_face", color=(0.92, 0.9, 0.85), roughness=0.4)
+clock_ring = torus(0.0495, 0.0035, segs=96, rings=16) | rot(90, 0, 0) | move(0.47, 0.317, 0.084) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+bell_l = sphere(0.03, segs=48) | cut(box(0.1, 0.1, 0.1), at=(0, 0, -0.05)) | rot(0, -38, 0) | move(0.437, 0.34, 0.132) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+bell_r = sphere(0.03, segs=48) | cut(box(0.1, 0.1, 0.1), at=(0, 0, -0.05)) | rot(0, 38, 0) | move(0.503, 0.34, 0.132) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+clock_handle = arc_tube(center=(0.47, 0.34, 0.14), rx=0.022, rz=0.022, start=0, end=180, r=0.0035) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+leg_l = cyl(0.005, 0.04, segs=24) | rot(0, 25, 0) | move(0.443, 0.34, 0.022) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+leg_r = cyl(0.005, 0.04, segs=24) | rot(0, -25, 0) | move(0.497, 0.34, 0.022) | mat("chrome", color=(0.85, 0.85, 0.86), metallic=1, roughness=0.15)
+ticks_big = [box(0.003, 0.002, 0.008) | move(0, 0, 0.038) | rot(0, i * 30, 0) | move(0.47, 0.3155, 0.084) for i in range(0, 12, 3)]
+ticks_small = [box(0.0022, 0.002, 0.004) | move(0, 0, 0.04) | rot(0, i * 30, 0) | move(0.47, 0.3155, 0.084) for i in [1, 2, 4, 5, 7, 8, 10, 11]]
+clock_ticks = union(ticks_big + ticks_small) | mat("ink", color=(0.02, 0.02, 0.02), roughness=0.6)
+hand_h = box(0.0045, 0.0015, 0.026) | move(0, 0, 0.011) | rot(0, 210, 0) | move(0.47, 0.3145, 0.084) | mat("ink", color=(0.02, 0.02, 0.02), roughness=0.6)
+hand_m = box(0.003, 0.0015, 0.038) | move(0, 0, 0.017) | move(0.47, 0.3135, 0.084) | mat("ink", color=(0.02, 0.02, 0.02), roughness=0.6)
+hub = cyl(0.004, 0.006, segs=24, axis=y) | move(0.47, 0.313, 0.084) | mat("clock_red", color=(0.55, 0.03, 0.035), metallic=0.3, roughness=0.3)
+
+# ---------- курсовая в твёрдом переплёте ----------
+_cover_bottom = box(0.218, 0.305, 0.0028) | move(0, 0, 0.0014)
+paper_block = box(0.208, 0.296, 0.017) | move(0.004, 0, 0.0113) | mat("paper", color=(0.86, 0.85, 0.82), roughness=0.8) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+cover_top = box(0.218, 0.305, 0.0028) | bevel(sharp, 0.0012, segs=2) | move(0, 0, 0.0212) | mat("cover", color=(0.16, 0.025, 0.035), roughness=0.55) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+spine = box(0.012, 0.305, 0.0226) | bevel(vertical, 0.004, segs=3) | move(-0.104, 0, 0.0113) | mat("cover", color=(0.16, 0.025, 0.035), roughness=0.55) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+bookmark = box(0.008, 0.05, 0.0006) | move(0.03, -0.165, 0.0115) | mat("ribbon_gold", color=(0.75, 0.55, 0.2), metallic=0.4, roughness=0.4) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+book_bottom = _cover_bottom | mat("cover", color=(0.16, 0.025, 0.035), roughness=0.55) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+pen = cyl(0.0042, 0.14, segs=32, axis=x) | add(cone(0.0042, 0.0008, 0.018, segs=32) | rot(0, 90, 0), at=(0.079, 0, 0)) | rot(0, 0, 28) | move(0.02, -0.01, 0.0277) | mat("pen", color=(0.02, 0.02, 0.025), metallic=0.6, roughness=0.3) | rot(0, 0, -18) | move(0.34, 0.08, 0)
+
+# ---------- кружка с чаем (полая, с дном) ----------
+mug = cyl(0.042, 0.098, segs=96)
+  | add(torus(0.025, 0.0065, segs=64, rings=24) | rot(90, 0, 0), at=(-0.045, 0, 0.002))
+  | cut(cyl(0.037, 0.1, segs=96), at=(0, 0, 0.055))
+  | bevel(top_rim, 0.0015, segs=3)
+  | move(0.7, 0.06, 0.049) | mat("mug", color=(0.5, 0.02, 0.025), roughness=0.28)
+tea = cyl(0.0372, 0.004, segs=96) | move(0.7, 0.06, 0.078) | mat("tea", color=(0.25, 0.09, 0.02), roughness=0.08)
+
+# ---------- мандарины ----------
+mand1 = sphere(0.033, segs=48) | scale(1, 1, 0.86) | move(0.78, 0.33, 0.029) | mat("mandarin", color=(0.95, 0.35, 0.03), roughness=0.55)
+mand2 = sphere(0.03, segs=48) | scale(1, 1, 0.86) | move(0.83, 0.28, 0.026) | mat("mandarin", color=(0.95, 0.35, 0.03), roughness=0.55)
+stem = cyl(0.003, 0.006, segs=12) | move(0.78, 0.33, 0.059) | mat("leaf", color=(0.05, 0.2, 0.05), roughness=0.6)
+
+# ---------- гирлянда по верху окна ----------
+garland_wire = tube([(0.12 + i * 0.05, 0.86, 1.06 - 0.035 * sin(pi * ((i * 0.05) / 0.25 % 1))) for i in range(21)], r=0.0015) | mat("wire", color=(0.02, 0.03, 0.02), roughness=0.6)
+bulbs_a = [sphere(0.009, segs=16) | scale(1, 1, 1.35) | move(0.12 + i * 0.075, 0.855, 1.045 - 0.035 * sin(pi * ((i * 0.075) / 0.25 % 1))) for i in range(0, 14, 3)]
+bulbs_b = [sphere(0.009, segs=16) | scale(1, 1, 1.35) | move(0.12 + i * 0.075, 0.855, 1.045 - 0.035 * sin(pi * ((i * 0.075) / 0.25 % 1))) for i in range(1, 14, 3)]
+bulbs_c = [sphere(0.009, segs=16) | scale(1, 1, 1.35) | move(0.12 + i * 0.075, 0.855, 1.045 - 0.035 * sin(pi * ((i * 0.075) / 0.25 % 1))) for i in range(2, 14, 3)]
+garland_a = union(bulbs_a) | mat("bulb_warm", color=(1, 0.6, 0.22), emissive=(1, 0.6, 0.22))
+garland_b = union(bulbs_b) | mat("bulb_red", color=(1, 0.15, 0.1), emissive=(1, 0.15, 0.1))
+garland_c = union(bulbs_c) | mat("bulb_gold", color=(1, 0.85, 0.55), emissive=(1, 0.85, 0.55))
+
+# ---------- город за окном ----------
+houses = union([box(1.6 + (i % 3) * 0.6, 0.8, 1.4 + (i * 37 % 7) * 0.35) | move(-7.0 + i * 1.9, 22.0 + (i % 2) * 3.0, -1.0 + (1.4 + (i * 37 % 7) * 0.35) / 2) for i in range(12)])
+  | mat("houses", color=(0.02, 0.025, 0.05), roughness=0.9)
