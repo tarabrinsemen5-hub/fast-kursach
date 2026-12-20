@@ -205,7 +205,9 @@
   var ck = document.getElementById('cookie');
   try {
     if (ck && !localStorage.getItem('ck-ok')) {
-      setTimeout(function () { ck.classList.add('show'); }, 4000);
+      // показываем после первого экрана, чтобы не закрывать кнопку заявки
+      var showCk = function () { if (scrollY > innerHeight * .6) { ck.classList.add('show'); removeEventListener('scroll', showCk); } };
+      addEventListener('scroll', showCk, { passive: true });
       ck.querySelector('button').addEventListener('click', function () { localStorage.setItem('ck-ok', '1'); ck.classList.remove('show'); });
     }
   } catch (e) {}
