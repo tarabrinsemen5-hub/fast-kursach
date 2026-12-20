@@ -1,0 +1,290 @@
+[
+ {
+  "id": 8,
+  "date": "2026-04-14",
+  "text": "",
+  "files": [
+   {
+    "src": "/assets/works/w8-0.webp",
+    "thumb": "/assets/works/w8-0-s.webp",
+    "w": 625,
+    "h": 800
+   },
+   {
+    "src": "/assets/works/w8-1.webp",
+    "thumb": "/assets/works/w8-1-s.webp",
+    "w": 800,
+    "h": 699
+   }
+  ],
+  "title": "Курсовая по праву социального обеспечения",
+  "desc": "Пособия семьям с детьми. Содержание, 29 страниц"
+ },
+ {
+  "id": 11,
+  "date": "2026-04-14",
+  "text": "курсовая работа",
+  "files": [
+   {
+    "src": "/assets/works/w11-0.webp",
+    "thumb": "/assets/works/w11-0-s.webp",
+    "w": 620,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по праву",
+  "desc": "Деятельность Социального фонда России. Три главы, 28 страниц"
+ },
+ {
+  "id": 32,
+  "date": "2026-12-12",
+  "text": "Курсовая записка+чертёж",
+  "files": [
+   {
+    "src": "/assets/works/w32-1.webp",
+    "thumb": "/assets/works/w32-1-s.webp",
+    "w": 800,
+    "h": 568
+   },
+   {
+    "src": "/assets/works/w32-0.webp",
+    "thumb": "/assets/works/w32-0-s.webp",
+    "w": 567,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по механизации",
+  "desc": "Сахарная свёкла: записка на 34 листа и схема работы агрегата"
+ },
+ {
+  "id": 34,
+  "date": "2026-12-12",
+  "text": "Курсовая записка+ чертёж",
+  "files": [
+   {
+    "src": "/assets/works/w34-1.webp",
+    "thumb": "/assets/works/w34-1-s.webp",
+    "w": 800,
+    "h": 575
+   },
+   {
+    "src": "/assets/works/w34-0.webp",
+    "thumb": "/assets/works/w34-0-s.webp",
+    "w": 569,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по процессам и аппаратам",
+  "desc": "Записка с тепловым, гидравлическим и экономическим расчётом и чертёж аппарата"
+ },
+ {
+  "id": 36,
+  "date": "2026-12-12",
+  "text": "Курсовая записка+ чертеж",
+  "files": [
+   {
+    "src": "/assets/works/w36-0.webp",
+    "thumb": "/assets/works/w36-0-s.webp",
+    "w": 800,
+    "h": 575
+   },
+   {
+    "src": "/assets/works/w36-1.webp",
+    "thumb": "/assets/works/w36-1-s.webp",
+    "w": 568,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по процессам и аппаратам",
+  "desc": "Записка и сборочный чертёж аппарата"
+ },
+ {
+  "id": 38,
+  "date": "2026-12-12",
+  "text": "Курсовая записка+ тех карта",
+  "files": [
+   {
+    "src": "/assets/works/w38-1.webp",
+    "thumb": "/assets/works/w38-1-s.webp",
+    "w": 800,
+    "h": 564
+   },
+   {
+    "src": "/assets/works/w38-0.webp",
+    "thumb": "/assets/works/w38-0-s.webp",
+    "w": 566,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по механизации",
+  "desc": "Записка и технологическая карта возделывания картофеля"
+ },
+ {
+  "id": 40,
+  "date": "2026-12-12",
+  "text": "Курсовая записка +чертеж",
+  "files": [
+   {
+    "src": "/assets/works/w40-1.webp",
+    "thumb": "/assets/works/w40-1-s.webp",
+    "w": 800,
+    "h": 579
+   },
+   {
+    "src": "/assets/works/w40-0.webp",
+    "thumb": "/assets/works/w40-0-s.webp",
+    "w": 512,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по процессам и аппаратам",
+  "desc": "Записка и чертёж аппарата с таблицей штуцеров"
+ },
+ {
+  "id": 42,
+  "date": "2026-12-12",
+  "text": "Курсовая работа",
+  "files": [
+   {
+    "src": "/assets/works/w42-0.webp",
+    "thumb": "/assets/works/w42-0-s.webp",
+    "w": 725,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по уголовному процессу",
+  "desc": "Апелляционное производство, 31 страница с приложением"
+ },
+ {
+  "id": 44,
+  "date": "2026-12-12",
+  "text": "Реферат",
+  "files": [
+   {
+    "src": "/assets/works/w44-0.webp",
+    "thumb": "/assets/works/w44-0-s.webp",
+    "w": 567,
+    "h": 800
+   }
+  ],
+  "title": "Реферат по информатике",
+  "desc": "Формулы и функции в Excel"
+ },
+ {
+  "id": 45,
+  "date": "2026-12-12",
+  "text": "Курсовая работа",
+  "files": [
+   {
+    "src": "/assets/works/w45-0.webp",
+    "thumb": "/assets/works/w45-0-s.webp",
+    "w": 563,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по уголовному процессу",
+  "desc": "Процессуальное положение прокурора"
+ },
+ {
+  "id": 49,
+  "date": "2026-12-16",
+  "text": "Курсовая записка+чертёж",
+  "files": [
+   {
+    "src": "/assets/works/w49-1.webp",
+    "thumb": "/assets/works/w49-1-s.webp",
+    "w": 800,
+    "h": 571
+   },
+   {
+    "src": "/assets/works/w49-0.webp",
+    "thumb": "/assets/works/w49-0-s.webp",
+    "w": 519,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по процессам и аппаратам",
+  "desc": "Змеевиковый теплообменник: записка на 32 листа и чертёж"
+ },
+ {
+  "id": 51,
+  "date": "2026-12-16",
+  "text": "Курсовая записка + чертеж тех карты и чертеж посева",
+  "files": [
+   {
+    "src": "/assets/works/w51-0.webp",
+    "thumb": "/assets/works/w51-0-s.webp",
+    "w": 800,
+    "h": 572
+   },
+   {
+    "src": "/assets/works/w51-1.webp",
+    "thumb": "/assets/works/w51-1-s.webp",
+    "w": 514,
+    "h": 800
+   },
+   {
+    "src": "/assets/works/w51-2.webp",
+    "thumb": "/assets/works/w51-2-s.webp",
+    "w": 800,
+    "h": 573
+   }
+  ],
+  "title": "Курсовая по механизации",
+  "desc": "Подсолнечник: записка, техкарта и операционная карта посева агрегатом К-701 + Kinze 3600"
+ },
+ {
+  "id": 54,
+  "date": "2026-12-16",
+  "text": "Курсовая записка + чертеж тех карты и чертеж посева",
+  "files": [
+   {
+    "src": "/assets/works/w54-1.webp",
+    "thumb": "/assets/works/w54-1-s.webp",
+    "w": 800,
+    "h": 564
+   },
+   {
+    "src": "/assets/works/w54-0.webp",
+    "thumb": "/assets/works/w54-0-s.webp",
+    "w": 800,
+    "h": 564
+   },
+   {
+    "src": "/assets/works/w54-2.webp",
+    "thumb": "/assets/works/w54-2-s.webp",
+    "w": 517,
+    "h": 800
+   }
+  ],
+  "title": "Курсовая по механизации",
+  "desc": "Яровая пшеница: записка, техкарта и операционная карта посева"
+ },
+ {
+  "id": 57,
+  "date": "2026-12-16",
+  "text": "Курсовая записка + чертеж тех карты и чертеж посева",
+  "files": [
+   {
+    "src": "/assets/works/w57-2.webp",
+    "thumb": "/assets/works/w57-2-s.webp",
+    "w": 566,
+    "h": 800
+   },
+   {
+    "src": "/assets/works/w57-0.webp",
+    "thumb": "/assets/works/w57-0-s.webp",
+    "w": 800,
+    "h": 572
+   },
+   {
+    "src": "/assets/works/w57-1.webp",
+    "thumb": "/assets/works/w57-1-s.webp",
+    "w": 800,
+    "h": 563
+   }
+  ],
+  "title": "Курсовая по механизации",
+  "desc": "Ячмень на зерно: записка, техкарта и схема посева"
+ }
+]

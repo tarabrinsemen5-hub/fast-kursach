@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Сборка сайта из _src/ в готовые index.html.
+
+Каждая страница лежит в _src/pages/<путь>.html (вложенные папки через "__"):
+  <!--meta {...} -->   title, description, og_title, og_description, scripts
+  <!--ld {...} -->     JSON-LD страницы
+  дальше тело страницы (<header>, <main>).
+Общие части (head, меню, подвал, cookies) собираются здесь.
+
+В теле можно ставить вставки:
+  <!--@works N-->         сетка реальных примеров работ (N штук, без числа все)
+  <!--@works ids=1,2-->   выбранные посты
+  <!--@reviews N-->       отзывы из канала
+
+Запуск: python3 _build/build.py   (из корня репозитория)
+"""
+import glob, hashlib, html, json, os, re, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, '_src')
+SITE = 'https://xn----7sbeb3byaekfefme3j9b.xn--p1ai'
+CURATOR = 'https://t.me/Revengefs'
+TODAY = datetime.date.today().isoformat()
+MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+
+
+def ver(path):
+    with open(os.path.join(ROOT, path.lstrip('/')), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+works = json.load(open(os.path.join(SRC, 'works.json')))
+reviews = json.load(open(os.path.join(SRC, 'reviews.json')))
+
+
+def works_html(arg):
+    arg = (arg or '').strip()
+    items = works[::-1]
+    if arg.startswith('ids='):
+        ids = [int(x) for x in arg[4:].split(',')]
+        items = [w for i in ids for w in works if w['id'] == i]
+    elif arg:
+        # по умолчанию показываем разные предметы, а не три одинаковых поста подряд
+        seen, picked = set(), []
+        for w in items:
+            key = w['title']
+            if key in seen: continue
+            seen.add(key); picked.append(w)
+        rest = [w for w in items if w not in picked]
+        items = (picked + rest)[:int(arg)]
+    out = ['<div class="works">']
+    for w in items:
+        f0 = w['files'][0]
+        imgs = '|'.join(f['src'] for f in w['files'])
+        y, m = int(w['date'][:4]), int(w['date'][5:7])
+        n = f'<span class="n">{len(w["files"])} фото</span>' if len(w['files']) > 1 else ''
+        out.append(
+            f'<button type="button" class="work" data-title="{esc(w["title"])}" data-imgs="{imgs}" data-post="https://t.me/otziv_revenge/{w["id"]}">'
+            f'<span class="pic"><img src="{f0["thumb"]}" alt="{esc(w["title"])}: {esc(w["desc"])}" loading="lazy" decoding="async" width="480" height="600"></span>{n}'
+            f'<span class="cap"><b>{esc(w["title"])}</b><span>{esc(w["desc"])} · {MONTHS[m - 1]} {y}</span></span></button>')
+    out.append('</div>')
+    return '\n'.join(out)
+
+
+def reviews_html(arg):
+    items = reviews[:int(arg)] if (arg or '').strip() else reviews
+    out = ['<div class="reviews">']
+    for r in items:
+        y, m = int(r['date'][:4]), int(r['date'][5:7])
+        out.append(f'<figure class="rv"><blockquote>{esc(r["text"])}</blockquote><figcaption><time datetime="{r["date"]}">{MONTHS[m - 1]} {y}</time>'
+                   f'<a href="https://t.me/otziv_revenge/{r["id"]}" target="_blank" rel="noopener">в канале ↗</a></figcaption></figure>')
+    out.append('</div>')
+    return '\n'.join(out)
+
+
+def expand(body):
+    body = re.sub(r'<!--@qform ([\w-]+)-->', lambda m: qform(m.group(1)), body)
+    body = re.sub(r'<!--@works ?([^>]*?)-->', lambda m: works_html(m.group(1)), body)
+    body = body.replace('<header class="page-hero">', '<header class="page-hero" data-snow="0.6">')
+    body = re.sub(r'<!--@reviews ?([^>]*?)-->', lambda m: reviews_html(m.group(1)), body)
+    return body
+
+
+TYPES = ['Курсовая', 'Индивидуальный проект', 'Отчёт по практике', 'Диплом / ВКР', 'Реферат', 'Другое']
+DEADLINES = ['Сегодня', 'Завтра', 'В течение недели', 'Позже']
+
+
+def qform(uid, typ='Курсовая', subject=''):
+    """Короткая заявка: тип, предмет, срок. Открывает чат с куратором с готовым текстом."""
+    t = ''.join(f'<button type="button" class="chip{" on" if x == typ else ""}" data-v="{esc(x)}">{esc(x)}</button>' for x in TYPES)
+    d = ''.join(f'<button type="button" class="chip" data-v="{esc(x)}">{esc(x)}</button>' for x in DEADLINES)
+    return f'''<form class="qform" data-qform novalidate>
+  <fieldset class="qf-row"><legend>Что нужно</legend><div class="chips" data-group="type">{t}</div></fieldset>
+  <div class="inp"><input id="{uid}-s" name="subject" value="{esc(subject)}" placeholder="Экономика, тема про себестоимость" autocomplete="off"><label for="{uid}-s">Предмет и тема</label></div>
+  <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline">{d}</div></fieldset>
+  <div class="inp"><input id="{uid}-c" name="comment" placeholder="Объём, антиплагиат, презентация, речь" autocomplete="off"><label for="{uid}-c">Что ещё важно <small>(можно пропустить)</small></label></div>
+  <button class="btn btn-primary qf-send" type="submit">Отправить куратору в Telegram</button>
+  <p class="agree">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью. Сайт ничего не сохраняет.</p>
+  <div class="qf-ok" role="status"><div><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p><button type="button" class="btn btn-line btn-sm" data-again>Изменить заявку</button></div></div>
+</form>'''
+
+
+def quick_section(meta):
+    return f'''<section class="quick" id="zayavka">
+  <div class="wrap">
+    <div class="quick-box">
+      <div class="quick-text">
+        <h2>Заявка за минуту</h2>
+        <p>Выберите тип работы и срок, напишите предмет. Куратор посчитает цену и ответит в Telegram, обычно за 10–30 минут.</p>
+        <p class="quick-alt">Удобнее написать самому? <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a></p>
+      </div>
+      {qform('qp', meta.get('order_type', 'Курсовая'), meta.get('order_subject', ''))}
+    </div>
+  </div>
+</section>'''
+
+
+def sheet(meta):
+    return f'''<div class="sheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qsheet-h" hidden>
+  <div class="sheet-panel">
+    <div class="sheet-head"><b id="qsheet-h">Быстрая заявка</b><button type="button" class="sheet-x" data-close aria-label="Закрыть">✕</button></div>
+    {qform('qs', meta.get('order_type', 'Курсовая'), meta.get('order_subject', ''))}
+  </div>
+</div>'''
+
+
+def nav(home):
+    p = '' if home else '/'
+    links = [('prices', 'Цены'), ('works', 'Примеры'), ('reviews', 'Отзывы'), ('how', 'Как заказать'), ('faq', 'Вопросы')]
+    top = ''.join(f'<a href="{p}#{a}">{t}</a>' for a, t in links)
+    mob = ''.join(f'<a href="{p}#{a}">{t}</a>' for a, t in [('prices', 'Цены'), ('calc', 'Калькулятор'), ('works', 'Примеры работ'), ('reviews', 'Отзывы'), ('how', 'Как заказать'), ('guarantee', 'Гарантии'), ('faq', 'Вопросы')])
+    if not home:
+        top = top.replace(f'<a href="/#faq">Вопросы</a>', '<a href="/stati/">Статьи</a>')
+        mob += '<a href="/stati/">Статьи</a>'
+    solid = '' if home else ' solid" data-solid="1'
+    return f'''<div class="promo" id="promo"><b>−10% на всё</b><span data-left class="hide-s">до Нового года</span><span class="sep hide-s">·</span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
+<nav class="nav{solid}" id="nav">
+  <div class="wrap">
+    <a href="{'#top' if home else '/'}" class="logo">Fast<i>Kursach</i></a>
+    <div class="nav-links">{top}</div>
+    <div class="nav-right">
+      <a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line btn-sm nav-tg">Telegram</a>
+      <a href="#zayavka" class="btn btn-primary btn-sm" data-quick>Оставить заявку</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu"><div class="wrap">{mob}<a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line">Написать в Telegram</a></div></div>
+</nav>'''
+
+
+FOOTER = '''<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">Fast<i>Kursach</i></div>
+        <p>Курсовые, ИП, дипломы и отчёты по практике для студентов колледжей и вузов.</p>
+        <p class="foot-h">Услуги</p>
+        <nav class="services" aria-label="Услуги">
+          <a href="/kursovaya-rabota/">Курсовая работа</a>
+          <a href="/individualnyy-proekt/">Индивидуальный проект</a>
+          <a href="/otchet-po-praktike/">Отчёт по практике</a>
+          <a href="/kursovaya-srochno/">Курсовая срочно</a>
+          <a href="/proekt-bgk/">Проект для БГК</a>
+          <a href="/diplom-vkr/">Купить дипломную работу (ВКР)</a>
+          <a href="/referat/">Реферат и доклад</a>
+          <a href="/prezentaciya/">Презентация и речь</a>
+          <a href="/kontrolnaya-rabota/">Контрольная и эссе</a>
+          <a href="/kursovaya-biysk/">Курсовая в Бийске</a>
+          <a href="/primery-rabot/">Примеры работ</a>
+        </nav>
+        <p class="foot-h">Курсовые по предметам</p>
+        <nav class="services" aria-label="Курсовые по предметам">
+          <a href="/kursovaya-po-menedzhmentu/">Менеджмент</a>
+          <a href="/kursovaya-po-ekonomike/">Экономика</a>
+          <a href="/kursovaya-po-buhuchetu/">Бухучёт</a>
+          <a href="/kursovaya-po-pravu/">Право</a>
+          <a href="/kursovaya-po-pedagogike/">Педагогика</a>
+          <a href="/kursovaya-po-psihologii/">Психология</a>
+          <a href="/kursovaya-po-informatike/">Информатика</a>
+          <a href="/kursovaya-po-tehnologii/">Технология</a>
+          <a href="/kursovaya-po-marketingu/">Маркетинг</a>
+          <a href="/kursovaya-po-sestrinskomu-delu/">Сестринское дело</a>
+        </nav>
+        <p class="foot-h">Статьи</p>
+        <nav class="services" aria-label="Статьи">
+          <a href="/stati/kak-oformit-kursovuyu-po-gost/">Оформление курсовой по ГОСТ</a>
+          <a href="/stati/struktura-individualnogo-proekta/">Структура индивидуального проекта</a>
+          <a href="/stati/kak-napisat-vvedenie-k-kursovoy/">Как написать введение</a>
+        </nav>
+      </div>
+      <div class="links">
+        <a href="https://t.me/fast_kursach" target="_blank" rel="noopener">Канал</a>
+        <a href="https://t.me/Revengefs" target="_blank" rel="noopener">Куратор</a>
+        <a href="https://t.me/otziv_revenge" target="_blank" rel="noopener">Отзывы</a>
+        <a href="https://t.me/primer_ip" target="_blank" rel="noopener">Пример ИП</a>
+        <a href="https://t.me/shpory_studenta_fk" target="_blank" rel="noopener">Шпаргалки</a>
+        <a href="https://t.me/Maksimkaa_4K" target="_blank" rel="noopener">Реклама</a>
+        <a href="/politika/">Политика конфиденциальности</a>
+      </div>
+    </div>
+    <p class="fine">Работы предоставляются как образец для самостоятельной подготовки. Решение об использовании материала и соблюдение правил учебного заведения остаются за заказчиком. © 2026 Fast Kursach</p>
+  </div>
+</footer>'''
+
+COOKIE = '''<div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookies"><span>Сайт использует cookies и Яндекс Метрику. <a href="/politika/">Подробнее</a></span><br><button class="btn btn-paper btn-sm" type="button">Понятно</button></div>'''
+
+METRIKA = '''<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808650','ym');
+ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>'''
+
+
+def page(meta, ld, body):
+    home = meta['path'] == '/'
+    url = SITE + meta['path']
+    css = f'/assets/css/site.css?v={ver("/assets/css/site.css")}'
+    scripts = [f'/assets/js/site.js?v={ver("/assets/js/site.js")}'] + [f'{s}?v={ver(s)}' for s in meta.get('scripts', [])]
+    pre = meta.get('preload', '')
+    noindex = '<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''
+    return f'''<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(meta['title'])}</title>
+<meta name="description" content="{esc(meta['description'])}">
+{noindex}<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-120.png" type="image/png" sizes="120x120">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="canonical" href="{url}">
+<meta name="yandex-verification" content="3bacea001df103de">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Курсовая-быстро.рф">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(meta.get('og_title') or meta['title'])}">
+<meta property="og:description" content="{esc(meta.get('og_description') or meta['description'])}">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+{pre}<link rel="stylesheet" href="{css}">
+{METRIKA}
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114808650" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+{nav(home)}
+{expand(body).strip().replace('</main>', ('' if home or meta.get('no_quick') else quick_section(meta) + chr(10)) + '</main>')}
+{FOOTER}
+{sheet(meta)}
+<div class="mob-bar" id="mobBar"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
+{COOKIE}
+{''.join(f'<script src="{s}" defer></script>' for s in scripts)}
+</body>
+</html>
+'''
+
+
+def read_src(path):
+    s = open(path).read()
+    meta = json.loads(re.search(r'<!--meta\n(.*?)\n-->', s, re.S).group(1))
+    ld = re.search(r'<!--ld\n(.*?)\n-->', s, re.S).group(1)
+    json.loads(ld)  # проверка, что JSON-LD не сломан
+    body = s[s.index('-->', s.index('<!--ld')) + 3:]
+    return meta, ld, body
+
+
+def main():
+    lm_path = os.path.join(SRC, 'lastmod.json')
+    lastmod = json.load(open(lm_path)) if os.path.exists(lm_path) else {}
+    urls = []
+    for src in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html'))):
+        meta, ld, body = read_src(src)
+        out = page(meta, ld, body)
+        rel = meta['path'].strip('/')
+        dst = os.path.join(ROOT, rel, 'index.html') if rel else os.path.join(ROOT, 'index.html')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        # дата в sitemap меняется только когда меняется текст страницы
+        h = hashlib.md5((json.dumps(meta, sort_keys=True) + ld + expand(body)).encode()).hexdigest()
+        rec = lastmod.get(meta['path'])
+        if not rec or rec['hash'] != h:
+            lastmod[meta['path']] = rec = {'hash': h, 'date': TODAY}
+        with open(dst, 'w') as f:
+            f.write(out)
+        if not meta.get('noindex'):
+            urls.append((meta['path'], rec['date'], meta.get('priority', '0.7')))
+    json.dump(lastmod, open(lm_path, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+    urls.sort(key=lambda u: (-float(u[2]), u[0]))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f'  <url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>' for p, d, pr in urls]
+    sm.append('</urlset>')
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
+    print(f'собрано страниц: {len(urls)}')
+
+
+if __name__ == '__main__':
+    main()

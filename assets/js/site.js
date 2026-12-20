@@ -1,0 +1,215 @@
+/* Общий скрипт всех страниц: меню, новогодний слой, снег, cookies, галерея работ, появление блоков. */
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  /* ---------- меню ---------- */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  function setMenu(open) {
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  if (burger) {
+    burger.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
+    document.querySelectorAll('#mmenu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+  if (nav && !nav.hasAttribute('data-solid')) {
+    var onScroll = function () { nav.classList.toggle('solid', scrollY > 40); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
+  /* ---------- Новый год: с 1 декабря по 14 января по московскому времени ---------- */
+  var msk = new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000);
+  var m = msk.getMonth(), d = msk.getDate();
+  var season = (m === 11) || (m === 0 && d <= 14) || /[?&]ny\b/.test(location.search);
+  if (season) {
+    root.classList.add('ny');
+    var promo = document.getElementById('promo');
+    if (promo) {
+      if (m === 11) {
+        var left = 31 - d;
+        var word = left % 10 === 1 && left % 100 !== 11 ? 'день' : (left % 10 >= 2 && left % 10 <= 4 && (left % 100 < 10 || left % 100 >= 20) ? 'дня' : 'дней');
+        promo.querySelector('[data-left]').textContent = left === 0 ? 'последний день скидки' : 'до Нового года ' + left + ' ' + word;
+      } else {
+        promo.innerHTML = '<b>С Новым годом!</b><span class="hide-s">Работаем и в праздники, отвечаем за 10–30 минут</span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a>';
+      }
+    }
+    if (m !== 11) root.classList.add('ny-after');
+    garland();
+    document.querySelectorAll('[data-snow]').forEach(snow);
+  }
+
+  function garland() {
+    if (!nav) return;
+    var g = document.createElement('div'); g.className = 'garland'; g.setAttribute('aria-hidden', 'true');
+    var W = Math.max(innerWidth, 320), seg = W < 600 ? 60 : 90, n = Math.ceil(W / seg);
+    var path = 'M0 2', bulbs = '', cls = ['b1', 'b2', 'b3', 'b4'];
+    for (var i = 0; i < n; i++) {
+      var x0 = i * seg, x1 = x0 + seg;
+      path += ' Q' + (x0 + seg / 2) + ' 22 ' + x1 + ' 2';
+      [0.25, 0.5, 0.75].forEach(function (t, k) {
+        var x = x0 + seg * t, y = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * 22 + t * t * 2; // точка на кривой Безье
+        var c = cls[(i * 3 + k) % 4];
+        bulbs += '<ellipse class="b ' + c + '" style="--d:' + (((i * 3 + k) % 7) * 0.33).toFixed(2) + 's" cx="' + x.toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" rx="3.2" ry="4.6"/>';
+      });
+    }
+    g.innerHTML = '<svg viewBox="0 0 ' + W + ' 34" preserveAspectRatio="none"><path class="wire" d="' + path + '"/>' + bulbs + '</svg>';
+    nav.appendChild(g);
+  }
+
+  /* снег на canvas: мало частиц, стоп при уходе со страницы и вне экрана */
+  function snow(host) {
+    if (reduce) return;
+    var c = document.createElement('canvas'); c.className = 'snow'; c.setAttribute('aria-hidden', 'true');
+    host.appendChild(c);
+    var ctx = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), W, H, flakes = [], visible = true, raf;
+    var density = +(host.getAttribute('data-snow') || 1);
+    function size() {
+      W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var want = Math.round(W * H / 9000 * density);
+      while (flakes.length < want) flakes.push(make(true));
+      flakes.length = want;
+    }
+    function make(any) {
+      var r = Math.random() * 2.2 + 0.6;
+      return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: r, v: 0.25 + r * 0.28, s: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5 };
+    }
+    var t = 0;
+    function tick() {
+      t += 0.01; ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v; f.x += Math.sin(t + f.s) * 0.35;
+        if (f.y > H + 6) flakes[i] = make(false);
+        ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+      }
+      raf = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
+    }
+    function resume() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); }
+    size(); addEventListener('resize', size);
+    document.addEventListener('visibilitychange', resume);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; resume(); }).observe(host);
+    resume();
+  }
+
+
+  /* ---------- быстрая заявка: форма на странице и всплывающая панель ---------- */
+  var CUR = 'Revengefs';
+  function chipVal(form, g) { var b = form.querySelector('[data-group="' + g + '"] .on'); return b ? b.getAttribute('data-v') : ''; }
+  function copy(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () {});
+    var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove();
+  }
+  document.querySelectorAll('[data-qform]').forEach(function (form) {
+    form.addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (!c) return;
+      c.parentNode.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
+    });
+    form.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.classList.contains('on')); });
+    var again = form.querySelector('[data-again]');
+    if (again) again.addEventListener('click', function () { form.querySelector('.qf-ok').classList.remove('show'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var type = chipVal(form, 'type'), dl = chipVal(form, 'deadline');
+      if (!dl) { var g = form.querySelector('[data-group="deadline"]'); g.classList.remove('need'); void g.offsetWidth; g.classList.add('need'); g.querySelector('.chip').focus(); return; }
+      var subj = form.subject.value.trim(), com = form.comment.value.trim();
+      var lines = ['Здравствуйте! Заявка с сайта.', '', 'Работа: ' + type, 'Предмет и тема: ' + (subj || 'напишу в чате'), 'Срок: ' + dl];
+      if (com) lines.push('Ещё: ' + com);
+      if (root.classList.contains('ny') && !root.classList.contains('ny-after')) lines.push('Новогодняя скидка 10%');
+      lines.push('', 'Методичку пришлю следующим сообщением.');
+      var text = lines.join('\n');
+      window.open('https://t.me/' + CUR + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      copy(text);
+      form.querySelector('.qf-ok').classList.add('show');
+      if (window.ym) try { ym(114808650, 'reachGoal', 'quick_order'); } catch (e2) {}
+    });
+  });
+
+  var sheetEl = document.getElementById('qsheet'), lastFocus;
+  function openSheet(preset) {
+    lastFocus = document.activeElement;
+    sheetEl.hidden = false; root.style.overflow = 'hidden';
+    requestAnimationFrame(function () { sheetEl.classList.add('open'); });
+    if (preset) {
+      var b = sheetEl.querySelector('[data-group="type"] [data-v="' + preset + '"]'); if (b) b.click();
+    }
+    setTimeout(function () { var f = sheetEl.querySelector('input[name=subject]'); if (f && matchMedia('(pointer:fine)').matches) f.focus(); else sheetEl.querySelector('.sheet-x').focus(); }, 60);
+  }
+  function closeSheet() {
+    sheetEl.classList.remove('open'); root.style.overflow = '';
+    setTimeout(function () { sheetEl.hidden = true; }, 250);
+    if (lastFocus) lastFocus.focus();
+  }
+  if (sheetEl) {
+    document.addEventListener('click', function (e) {
+      var q = e.target.closest('[data-quick]'); if (!q) return;
+      e.preventDefault(); setMenu && burger && setMenu(false); openSheet(q.getAttribute('data-quick'));
+    });
+    sheetEl.addEventListener('click', function (e) { if (e.target === sheetEl || e.target.closest('[data-close]')) closeSheet(); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheetEl.hidden) closeSheet(); });
+  }
+
+  /* нижняя панель на телефоне: появляется после первого экрана, прячется у формы заявки */
+  var bar = document.getElementById('mobBar');
+  if (bar) {
+    var forms = [].slice.call(document.querySelectorAll('#zayavka, #order'));
+    var upd = function () {
+      var hero = document.querySelector('.hero, .page-hero'), past = !hero || hero.getBoundingClientRect().bottom < innerHeight * .35;
+      var atForm = forms.some(function (f) { var r = f.getBoundingClientRect(); return r.top < innerHeight * .85 && r.bottom > 80; });
+      bar.classList.toggle('show', past && !atForm);
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+
+  /* ---------- уведомление о cookies и Метрике ---------- */
+  var ck = document.getElementById('cookie');
+  try {
+    if (ck && !localStorage.getItem('ck-ok')) {
+      setTimeout(function () { ck.classList.add('show'); }, 4000);
+      ck.querySelector('button').addEventListener('click', function () { localStorage.setItem('ck-ok', '1'); ck.classList.remove('show'); });
+    }
+  } catch (e) {}
+
+  /* ---------- плавное появление блоков ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.sec-head, .pricelist, .calc, .facts, .works, .reviews, .steps, .terms, .faq, .order, .prose > h2').forEach(function (el) { el.classList.add('rise'); io.observe(el); });
+  }
+
+  /* ---------- галерея примеров ---------- */
+  var lb, cur, idx = 0;
+  function openLb(card) {
+    if (!lb) {
+      lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML = '<div class="lb-top"><span class="lb-cap"></span><span><a class="lb-link" target="_blank" rel="noopener">пост в канале ↗</a> &nbsp; <button type="button" data-x>Закрыть ✕</button></span></div><div class="lb-stage"><img alt=""></div><div class="lb-nav"><button type="button" data-p>← Назад</button><span class="lb-i" style="align-self:center;color:var(--dim);font-size:14px"></span><button type="button" data-n>Дальше →</button></div>';
+      document.body.appendChild(lb);
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target.hasAttribute('data-x')) close();
+        if (e.target.hasAttribute('data-p')) show(idx - 1);
+        if (e.target.hasAttribute('data-n')) show(idx + 1);
+      });
+      addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1);
+      });
+    }
+    cur = card; lb.classList.add('open'); root.style.overflow = 'hidden';
+    lb.querySelector('.lb-cap').textContent = card.getAttribute('data-title');
+    lb.querySelector('.lb-link').href = card.getAttribute('data-post');
+    show(0); lb.querySelector('[data-x]').focus();
+  }
+  function show(i) {
+    var imgs = cur.getAttribute('data-imgs').split('|'); idx = (i + imgs.length) % imgs.length;
+    var img = lb.querySelector('.lb-stage img'); img.src = imgs[idx]; img.alt = cur.getAttribute('data-title') + ', фото ' + (idx + 1);
+    lb.querySelector('.lb-i').textContent = imgs.length > 1 ? (idx + 1) + ' / ' + imgs.length : '';
+    lb.querySelectorAll('[data-p],[data-n]').forEach(function (b) { b.style.visibility = imgs.length > 1 ? 'visible' : 'hidden'; });
+  }
+  function close() { lb.classList.remove('open'); root.style.overflow = ''; if (cur) cur.focus(); }
+  document.querySelectorAll('.work').forEach(function (w) { w.addEventListener('click', function () { openLb(w); }); });
+})();
