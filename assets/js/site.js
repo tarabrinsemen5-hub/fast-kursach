@@ -32,7 +32,7 @@
       if (m === 11) {
         var left = 31 - d;
         var word = left % 10 === 1 && left % 100 !== 11 ? 'день' : (left % 10 >= 2 && left % 10 <= 4 && (left % 100 < 10 || left % 100 >= 20) ? 'дня' : 'дней');
-        promo.querySelector('[data-left]').textContent = left === 0 ? 'последний день скидки' : 'до Нового года ' + left + ' ' + word;
+        promo.querySelector('[data-left]').textContent = left === 0 ? 'последний день' : 'ещё ' + left + ' ' + word;
       } else {
         promo.innerHTML = '<b>С Новым годом!</b><span class="hide-s">Работаем и в праздники, отвечаем за 10–30 минут</span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a>';
       }
@@ -103,6 +103,34 @@
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () {});
     var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove();
   }
+  /* бумажный самолётик: вылетает из кнопки и улетает вверх вправо, потом показываем подтверждение */
+  function flyPlane(from, done) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) { done(); return; }
+    var r = from.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    var x1 = innerWidth + 60, y1 = -60, cx = x0 + (x1 - x0) * .35, cy = y0 + 70;
+    var d = 'M' + x0 + ' ' + y0 + ' Q' + cx + ' ' + cy + ' ' + x1 + ' ' + y1;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = '<svg class="plane-trail" aria-hidden="true"><defs><mask id="planeMask" maskUnits="userSpaceOnUse"><path d="' + d + '" stroke="#fff" stroke-width="8" fill="none"/></mask></defs><path d="' + d + '" mask="url(#planeMask)"/></svg>' +
+      '<div class="plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.6c-.8.3-.8 1.4 0 1.7l6.1 2.3 2.3 6.1c.3.8 1.4.8 1.7 0z"/><path fill="rgba(0,0,0,.28)" d="M22 2 8.7 13.6l2.3 6.1z"/></svg></div>';
+    var trail = wrap.firstChild, plane = wrap.lastChild, reveal = trail.querySelector('mask path'), path = trail.lastChild;
+    document.body.appendChild(trail); document.body.appendChild(plane);
+    var len = path.getTotalLength(), frames = [], n = 30, dur = 1250, ease = 'cubic-bezier(.45,0,.35,1)';
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, p = path.getPointAtLength(len * t), q = path.getPointAtLength(Math.min(len, len * t + 2)), o = path.getPointAtLength(Math.max(0, len * t - 2));
+      if (t === 1) q = { x: p.x + (p.x - o.x), y: p.y + (p.y - o.y) };
+      var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45; // у иконки нос смотрит вправо вверх
+      var sc = t < .12 ? .6 + t * 3.4 : 1 - (t - .12) * .45;
+      frames.push({ transform: 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + ang + 'deg) scale(' + sc + ')', opacity: t > .85 ? (1 - t) / .15 : 1, offset: t });
+    }
+    reveal.style.strokeDasharray = len;
+    reveal.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
+    trail.animate([{ opacity: 1, offset: .75 }, { opacity: 0 }], { duration: dur + 400, fill: 'forwards' });
+    plane.animate(frames, { duration: dur, easing: ease, fill: 'forwards' }).onfinish = function () {
+      plane.remove(); setTimeout(function () { trail.remove(); }, 450);
+    };
+    setTimeout(done, dur * .62);
+  }
+
   document.querySelectorAll('[data-qform]').forEach(function (form) {
     form.addEventListener('click', function (e) {
       var c = e.target.closest('.chip'); if (!c) return;
@@ -131,21 +159,22 @@
         box.classList.remove('err');
         if (val.replace(/\D/g, '').length < 5 && !/[a-zа-я_]{3,}/i.test(val)) { void box.offsetWidth; box.classList.add('err'); contact.focus(); return; }
         if (form.website.value || Date.now() - t0 < 2500) return; // боты
-        var btn = form.querySelector('.qf-send'); btn.disabled = true;
+        var btn = form.querySelector('.qf-send'); btn.disabled = true; btn.classList.add('busy');
         var data = { type: type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: ny, page: location.pathname, ref: document.referrer.slice(0, 200) };
         fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json(); })
           .then(function (r) {
             if (!r || !r.ok) throw new Error(r && r.error || 'fail');
             form.querySelector('[data-where]').textContent = msg === 'Звонок' ? 'или позвонит' : 'в ' + msg;
-            form.querySelector('.qf-ok').classList.add('show'); goal('lead_sent');
+            goal('lead_sent');
+            flyPlane(btn, function () { form.querySelector('.qf-ok').classList.add('show'); });
           })
           .catch(function () {
             // обработчик недоступен: не теряем клиента, отправляем заявку через Telegram
             alert('Не получилось отправить заявку. Сейчас откроется Telegram с готовым текстом, отправьте его куратору.');
             openTg();
           })
-          .then(function () { btn.disabled = false; });
+          .then(function () { btn.disabled = false; btn.classList.remove('busy'); });
         return;
       }
       openTg();

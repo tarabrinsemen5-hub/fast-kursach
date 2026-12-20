@@ -3,50 +3,6 @@ const CURATOR = 'Revengefs';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
-/* ---------- первый экран: смена подписей ---------- */
-(function hero() {
-  const note = document.getElementById('heroNote'), status = document.getElementById('heroStatus'), clock = document.getElementById('heroClock');
-  const steps = [
-    [0, 'Кофе остыл, сдавать завтра, а в Word всё ещё 12-я страница из 34.', 'ты снова не спишь', '03:47'],
-    [1700, 'За окном гирлянды, у всех праздник, а у вас пояснительная записка.', 'до сдачи 9 часов', '03:52'],
-    [3400, 'Напишите куратору тему и срок. Курсовая будет готова к утру, оформленная по методичке.', 'есть решение', '03:53']
-  ];
-  root.classList.add('ready');
-  const t0 = reduce ? 3400 : 0;
-  steps.forEach(([at, text, st, time]) => {
-    if (at < t0) return;
-    setTimeout(() => {
-      note.classList.add('swap');
-      setTimeout(() => { note.textContent = text; note.classList.remove('swap'); }, at ? 300 : 0);
-      status.textContent = st; clock.textContent = time;
-      if (at === 3400) root.classList.add('phase-done');
-    }, at - t0);
-  });
-  if (reduce) { const s = steps[2]; note.textContent = s[1]; status.textContent = s[2]; clock.textContent = s[3]; root.classList.add('phase-done'); }
-})();
-
-/* ---------- «Мы вам с этим поможем»: буквы по одной ---------- */
-(function split(el) {
-  if (!el) return;
-  let i = 0;
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) {
-      const f = document.createDocumentFragment();
-      const inAcc = n.parentNode.classList && n.parentNode.classList.contains('accent');
-      n.textContent.split(/(\s+)/).forEach(word => {
-        if (!word) return;
-        if (/^\s+$/.test(word)) { f.append(' '); return; }
-        const box = inAcc ? document.createDocumentFragment() : document.createElement('span');
-        if (!inAcc) box.style.cssText = 'display:inline-block;white-space:nowrap';
-        [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--i', i++); s.setAttribute('aria-hidden', 'true'); box.append(s); });
-        f.append(box);
-      });
-      n.replaceWith(f);
-    } else walk(n);
-  });
-  walk(el);
-})(document.getElementById('help'));
-
 const priceEl = document.getElementById('price'), preEl = document.getElementById('pre'), noteEl = document.getElementById('priceNote'), refEl = document.getElementById('ref');
 let base = 1500, urgent = false, shown = 1500;
 const fmtR = v => v.toLocaleString('ru-RU') + ' ₽';

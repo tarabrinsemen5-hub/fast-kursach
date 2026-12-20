@@ -108,11 +108,11 @@ def qform(uid, typ='Курсовая', subject=''):
   <fieldset class="qf-row qf-contact"><legend>Где вам удобнее ответить</legend><div class="chips" data-group="messenger">{m}</div></fieldset>
   <div class="inp qf-contact"><input id="{uid}-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text"><label for="{uid}-k">Ваш контакт</label></div>
   <input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
+  <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-busy">Отправляем…</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
   <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
   <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
   <div class="qf-ok" role="status"><div>
-    <div class="qf-lead"><b>Заявка отправлена</b><p>Куратор напишет вам <span data-where></span> в течение 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
+    <div class="qf-lead"><div class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Ваша заявка передана куратору</b><p>Ожидайте скорого ответа: куратор напишет вам <span data-where></span>, обычно за 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
     <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
     <button type="button" class="btn btn-line btn-sm" data-again>Новая заявка</button></div></div>
 </form>'''
@@ -151,13 +151,13 @@ def nav(home):
         top = top.replace(f'<a href="/#faq">Вопросы</a>', '<a href="/stati/">Статьи</a>')
         mob += '<a href="/stati/">Статьи</a>'
     solid = '' if home else ' solid" data-solid="1'
-    return f'''<div class="promo" id="promo"><b>−10% на всё</b><span data-left class="hide-s">до Нового года</span><span class="sep hide-s">·</span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
+    return f'''<div class="promo" id="promo"><b>−10%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
 <nav class="nav{solid}" id="nav">
   <div class="wrap">
-    <a href="{'#top' if home else '/'}" class="logo">Fast<i>Kursach</i></a>
+    <a href="{'#top' if home else '/'}" class="logo" aria-label="Fast Kursach, на главную">Fast<i>Kursach</i><small>курсовые, дипломы и&nbsp;отчёты</small></a>
     <div class="nav-links">{top}</div>
     <div class="nav-right">
-      <a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line btn-sm nav-tg">Telegram</a>
+      <a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line btn-sm nav-tg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5l17.8-6.9c.8-.3 1.6.2 1.4 1.1z"/></svg>Telegram</a>
       <a href="#zayavka" class="btn btn-primary btn-sm" data-quick>Оставить заявку</a>
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
     </div>
