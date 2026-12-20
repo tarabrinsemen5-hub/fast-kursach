@@ -529,3 +529,9 @@ button,a,.chip,.offer a{-webkit-tap-highlight-color:transparent}
   .btn,.chip,.offer a,.burger,.sheet-x,.lb button{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
   .btn:active,.chip:active,.offer a:active,.sheet-x:active,.lb button:active,.mob-tg:active,.burger:active{transform:none}
 }
+
+/* новогодняя шапка на «F» логотипа (только в шапке сайта и только в новогоднем режиме) */
+.ny .nav .logo{position:relative}
+.ny .nav .logo::before{content:"";position:absolute;left:-8px;top:-13px;width:30px;height:26px;pointer-events:none;transform:rotate(-16deg);transform-origin:40% 90%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 26C7 14 15 5 27 5c5 0 9 4 9 9-3-2-6-2-9 0-1 4-1 8 0 12z' fill='%23d8202f'/%3E%3Cpath d='M27 5c5 0 9 4 9 9-3-2-6-2-9 0-1 4-1 8 0 12h-6c0-8 2-16 6-21z' fill='%23a8121f'/%3E%3Crect x='2' y='22.5' width='28' height='8.5' rx='4.25' fill='%23f4f1ec'/%3E%3Ccircle cx='36' cy='14.5' r='4.2' fill='%23f4f1ec'/%3E%3C/svg%3E") no-repeat center/contain;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
