@@ -24,6 +24,11 @@ function doPost(e) {
     if (n >= 3) return json_({ ok: true });
     cache.put(key, String(n + 1), 600);
 
+    // общий лимит: не больше 30 заявок в час, чтобы бот со сменой контактов не завалил Telegram
+    var total = Number(cache.get('total') || 0);
+    if (total >= 30) return json_({ ok: true });
+    cache.put('total', String(total + 1), 3600);
+
     var f = function (v, max) { return String(v || '').slice(0, max || 300).trim(); };
     var row = {
       time: Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm'),
@@ -36,7 +41,7 @@ function doPost(e) {
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
-    return json_({ ok: false, error: String(err) });
+    return json_({ ok: false, error: 'server' });
   }
 }
 
@@ -72,9 +77,18 @@ function contactLink_(m, c) {
     if (digits.length >= 10) return 'https://t.me/+' + digits;
   }
   if (m === 'WhatsApp' && digits.length >= 10) return 'https://wa.me/' + digits;
-  if (m === 'ВКонтакте') return /vk\.(com|ru)/.test(c) ? (c.indexOf('http') === 0 ? c : 'https://' + c) : '';
+  if (m === 'ВКонтакте') {
+    var vk = c.match(/^(?:https?:\/\/)?(?:m\.)?vk\.(?:com|ru)\/([A-Za-z0-9_.]+)$/);
+    return vk ? 'https://vk.com/' + vk[1] : '';
+  }
   if ((m === 'Звонок' || m === 'MAX') && digits.length >= 10) return 'tel:+' + digits;
   return '';
+}
+
+/* таблица не должна выполнять присланный текст как формулу (=, +, -, @ в начале) */
+function safeCell_(v) {
+  v = String(v);
+  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
 }
 
 function saveRow_(r) {
@@ -82,7 +96,7 @@ function saveRow_(r) {
   if (!ss) return; // скрипт создан не из таблицы, тогда просто без записи
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(['Время (МСК)', 'Работа', 'Предмет и тема', 'Срок', 'Комментарий', 'Мессенджер', 'Контакт', 'Страница', 'Скидка НГ']);
-  sh.appendRow([r.time, r.type, r.subject, r.deadline, r.comment, r.messenger, r.contact, r.page, r.ny]);
+  sh.appendRow([r.time, r.type, r.subject, r.deadline, r.comment, r.messenger, r.contact, r.page, r.ny].map(safeCell_));
 }
 
 function json_(o) {

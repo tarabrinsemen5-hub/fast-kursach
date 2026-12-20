@@ -448,6 +448,9 @@ html[data-lead] .qf-tg{display:none}
 .offer a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(12,12,13,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s ease,background-color .2s ease,transform 160ms var(--ease-out)}
 .offer span{font-size:14.5px;color:#e6e2dc}
 .offer b{font-size:14.5px;font-weight:600;color:#fff;white-space:nowrap}
+.hero-proof{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#ebe7e1;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px;text-shadow:0 1px 8px rgba(0,0,0,.7);transition:text-decoration-color .2s var(--ease-out)}
+.hp-stars{color:#f2c14e;letter-spacing:1px;font-size:13px;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.hero-proof:hover{text-decoration-color:currentColor}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-facts{margin-top:16px;font-size:14px;color:#cfcac3;max-width:52ch;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 
@@ -456,9 +459,10 @@ html[data-lead] .qf-tg{display:none}
   .hero-title .ln>span{transform:translateY(108%);animation:lnUp .8s cubic-bezier(.2,.8,.2,1) forwards}
   .hero-title .ln:nth-child(2)>span{animation-delay:.09s}
   .hero-title .ln:nth-child(3)>span{animation-delay:.18s}
-  .kicker,.seo-h1,.offer li,.hero-actions,.hero-facts{opacity:0;transform:translateY(10px);animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .kicker,.seo-h1,.hero-proof,.offer li,.hero-actions,.hero-facts{opacity:0;transform:translateY(10px);animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) forwards}
   .kicker{animation-delay:0s}
   .seo-h1{animation-delay:.42s}
+  .hero-proof{animation-delay:.47s}
   .offer li:nth-child(1){animation-delay:.52s}.offer li:nth-child(2){animation-delay:.57s}.offer li:nth-child(3){animation-delay:.62s}.offer li:nth-child(4){animation-delay:.67s}
   .hero-actions{animation-delay:.74s}
   .hero-facts{animation-delay:.84s}

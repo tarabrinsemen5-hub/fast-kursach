@@ -18,7 +18,7 @@
   }
   if (nav && !nav.hasAttribute('data-solid')) {
     var onScroll = function () { nav.classList.toggle('solid', scrollY > 40); };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', onScroll, { passive: true }); requestAnimationFrame(onScroll);
   }
 
   /* ---------- Новый год: с 1 декабря по 14 января по московскому времени ---------- */
