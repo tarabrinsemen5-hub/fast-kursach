@@ -232,7 +232,7 @@ if VIEW == 'desk':
     cam_d.lens = 50
     cam.location = (0.22, -0.86, 0.26)
     tgt.location = (0.6, 0.25, 0.11)
-    cam_d.shift_x = -0.2; cam_d.shift_y = 0.03
+    cam_d.shift_x = -0.3; cam_d.shift_y = 0.03
 else:
     # на телефоне текст сайта лежит на нижних 60% картинки: предметы держим в верхней трети
     cam_d.lens = 24
