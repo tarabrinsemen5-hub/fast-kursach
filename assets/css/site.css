@@ -449,3 +449,10 @@ section[id]{scroll-margin-top:56px}
   .cookie br{display:none}
   .cookie .btn{margin:0;flex:none}
 }
+
+/* режимы формы: с обработчиком заявок (data-lead) или через Telegram */
+html:not([data-lead]) .qf-contact,html:not([data-lead]) .qf-lead{display:none}
+html[data-lead] .qf-tg{display:none}
+.qf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.inp.err input{border-color:var(--red)}
+.qf-send[disabled]{opacity:.6;cursor:wait}

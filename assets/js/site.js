@@ -112,20 +112,56 @@
     form.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.classList.contains('on')); });
     var again = form.querySelector('[data-again]');
     if (again) again.addEventListener('click', function () { form.querySelector('.qf-ok').classList.remove('show'); });
+    var contact = form.contact;
+    form.querySelector('[data-group="messenger"]').addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (c) contact.placeholder = c.getAttribute('data-ph');
+    });
+    contact.addEventListener('input', function () { contact.parentNode.classList.remove('err'); });
+    var t0 = Date.now();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var type = chipVal(form, 'type'), dl = chipVal(form, 'deadline');
+      var type = chipVal(form, 'type'), dl = chipVal(form, 'deadline'), msg = chipVal(form, 'messenger');
       if (!dl) { var g = form.querySelector('[data-group="deadline"]'); g.classList.remove('need'); void g.offsetWidth; g.classList.add('need'); g.querySelector('.chip').focus(); return; }
-      var subj = form.subject.value.trim(), com = form.comment.value.trim();
-      var lines = ['Здравствуйте! Заявка с сайта.', '', 'Работа: ' + type, 'Предмет и тема: ' + (subj || 'напишу в чате'), 'Срок: ' + dl];
-      if (com) lines.push('Ещё: ' + com);
-      if (root.classList.contains('ny') && !root.classList.contains('ny-after')) lines.push('Новогодняя скидка 10%');
-      lines.push('', 'Методичку пришлю следующим сообщением.');
-      var text = lines.join('\n');
-      window.open('https://t.me/' + CUR + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      copy(text);
-      form.querySelector('.qf-ok').classList.add('show');
-      if (window.ym) try { ym(114808650, 'reachGoal', 'quick_order'); } catch (e2) {}
+      var subj = form.subject.value.trim(), com = form.comment.value.trim(), ny = root.classList.contains('ny') && !root.classList.contains('ny-after');
+      var endpoint = root.getAttribute('data-lead');
+      var goal = function (n) { if (window.ym) try { ym(114808650, 'reachGoal', n); } catch (e2) {} };
+
+      if (endpoint) {
+        var box = contact.parentNode, val = contact.value.trim();
+        box.classList.remove('err');
+        if (val.replace(/\D/g, '').length < 5 && !/[a-zа-я_]{3,}/i.test(val)) { void box.offsetWidth; box.classList.add('err'); contact.focus(); return; }
+        if (form.website.value || Date.now() - t0 < 2500) return; // боты
+        var btn = form.querySelector('.qf-send'); btn.disabled = true;
+        var data = { type: type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: ny, page: location.pathname, ref: document.referrer.slice(0, 200) };
+        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) {
+            if (!r || !r.ok) throw new Error(r && r.error || 'fail');
+            form.querySelector('[data-where]').textContent = msg === 'Звонок' ? 'или позвонит' : 'в ' + msg;
+            form.querySelector('.qf-ok').classList.add('show'); goal('lead_sent');
+          })
+          .catch(function () {
+            // обработчик недоступен: не теряем клиента, отправляем заявку через Telegram
+            alert('Не получилось отправить заявку. Сейчас откроется Telegram с готовым текстом, отправьте его куратору.');
+            openTg();
+          })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
+      openTg();
+
+      function openTg() {
+        var lines = ['Здравствуйте! Заявка с сайта.', '', 'Работа: ' + type, 'Предмет и тема: ' + (subj || 'напишу в чате'), 'Срок: ' + dl];
+        if (com) lines.push('Ещё: ' + com);
+        if (ny) lines.push('Новогодняя скидка 10%');
+        lines.push('', 'Методичку пришлю следующим сообщением.');
+        var text = lines.join('\n');
+        window.open('https://t.me/' + CUR + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        copy(text);
+        root.removeAttribute('data-lead'); // показать текст «Telegram открывается»
+        form.querySelector('.qf-ok').classList.add('show');
+        goal('quick_order');
+      }
     });
   });
 

@@ -33,6 +33,7 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+CONFIG = json.load(open(os.path.join(SRC, 'config.json')))
 works = json.load(open(os.path.join(SRC, 'works.json')))
 reviews = json.load(open(os.path.join(SRC, 'reviews.json')))
 
@@ -89,18 +90,31 @@ TYPES = ['Курсовая', 'Индивидуальный проект', 'От�
 DEADLINES = ['Сегодня', 'Завтра', 'В течение недели', 'Позже']
 
 
+MESSENGERS = [('Telegram', '@ник или номер телефона'), ('WhatsApp', '+7 900 000-00-00'), ('ВКонтакте', 'Ссылка на страницу, например vk.com/id123'), ('MAX', '+7 900 000-00-00'), ('Звонок', '+7 900 000-00-00')]
+
+
 def qform(uid, typ='Курсовая', subject=''):
-    """Короткая заявка: тип, предмет, срок. Открывает чат с куратором с готовым текстом."""
+    """Короткая заявка: тип, предмет, срок, контакт.
+    Если в _src/config.json задан lead_endpoint, заявка уходит владельцу (бот в Telegram),
+    иначе открывается чат с куратором с готовым текстом."""
     t = ''.join(f'<button type="button" class="chip{" on" if x == typ else ""}" data-v="{esc(x)}">{esc(x)}</button>' for x in TYPES)
     d = ''.join(f'<button type="button" class="chip" data-v="{esc(x)}">{esc(x)}</button>' for x in DEADLINES)
+    m = ''.join(f'<button type="button" class="chip{" on" if i == 0 else ""}" data-v="{esc(x)}" data-ph="{esc(ph)}">{esc(x)}</button>' for i, (x, ph) in enumerate(MESSENGERS))
     return f'''<form class="qform" data-qform novalidate>
   <fieldset class="qf-row"><legend>Что нужно</legend><div class="chips" data-group="type">{t}</div></fieldset>
   <div class="inp"><input id="{uid}-s" name="subject" value="{esc(subject)}" placeholder="Экономика, тема про себестоимость" autocomplete="off"><label for="{uid}-s">Предмет и тема</label></div>
   <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline">{d}</div></fieldset>
   <div class="inp"><input id="{uid}-c" name="comment" placeholder="Объём, антиплагиат, презентация, речь" autocomplete="off"><label for="{uid}-c">Что ещё важно <small>(можно пропустить)</small></label></div>
-  <button class="btn btn-primary qf-send" type="submit">Отправить куратору в Telegram</button>
-  <p class="agree">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью. Сайт ничего не сохраняет.</p>
-  <div class="qf-ok" role="status"><div><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p><button type="button" class="btn btn-line btn-sm" data-again>Изменить заявку</button></div></div>
+  <fieldset class="qf-row qf-contact"><legend>Где вам удобнее ответить</legend><div class="chips" data-group="messenger">{m}</div></fieldset>
+  <div class="inp qf-contact"><input id="{uid}-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text"><label for="{uid}-k">Ваш контакт</label></div>
+  <input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
+  <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
+  <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
+  <div class="qf-ok" role="status"><div>
+    <div class="qf-lead"><b>Заявка отправлена</b><p>Куратор напишет вам <span data-where></span> в течение 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
+    <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
+    <button type="button" class="btn btn-line btn-sm" data-again>Новая заявка</button></div></div>
 </form>'''
 
 
@@ -110,7 +124,7 @@ def quick_section(meta):
     <div class="quick-box">
       <div class="quick-text">
         <h2>Заявка за минуту</h2>
-        <p>Выберите тип работы и срок, напишите предмет. Куратор посчитает цену и ответит в Telegram, обычно за 10–30 минут.</p>
+        <p>Выберите тип работы и срок, напишите предмет и как с вами связаться. Куратор посчитает цену и ответит, обычно за 10–30 минут.</p>
         <p class="quick-alt">Удобнее написать самому? <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a></p>
       </div>
       {qform('qp', meta.get('order_type', 'Курсовая'), meta.get('order_subject', ''))}
@@ -223,7 +237,7 @@ def page(meta, ld, body):
     pre = meta.get('preload', '')
     noindex = '<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''
     return f'''<!doctype html>
-<html lang="ru">
+<html lang="ru"{(' data-lead="' + esc(CONFIG['lead_endpoint']) + '"') if CONFIG.get('lead_endpoint') else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

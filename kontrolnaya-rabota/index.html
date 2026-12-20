@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=ff8fabb9">
+<link rel="stylesheet" href="/assets/css/site.css?v=a67324dc">
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808650','ym');
 ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
@@ -143,7 +143,7 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     <div class="quick-box">
       <div class="quick-text">
         <h2>Заявка за минуту</h2>
-        <p>Выберите тип работы и срок, напишите предмет. Куратор посчитает цену и ответит в Telegram, обычно за 10–30 минут.</p>
+        <p>Выберите тип работы и срок, напишите предмет и как с вами связаться. Куратор посчитает цену и ответит, обычно за 10–30 минут.</p>
         <p class="quick-alt">Удобнее написать самому? <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a></p>
       </div>
       <form class="qform" data-qform novalidate>
@@ -151,9 +151,16 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   <div class="inp"><input id="qp-s" name="subject" value="Контрольная: " placeholder="Экономика, тема про себестоимость" autocomplete="off"><label for="qp-s">Предмет и тема</label></div>
   <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline"><button type="button" class="chip" data-v="Сегодня">Сегодня</button><button type="button" class="chip" data-v="Завтра">Завтра</button><button type="button" class="chip" data-v="В течение недели">В течение недели</button><button type="button" class="chip" data-v="Позже">Позже</button></div></fieldset>
   <div class="inp"><input id="qp-c" name="comment" placeholder="Объём, антиплагиат, презентация, речь" autocomplete="off"><label for="qp-c">Что ещё важно <small>(можно пропустить)</small></label></div>
-  <button class="btn btn-primary qf-send" type="submit">Отправить куратору в Telegram</button>
-  <p class="agree">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью. Сайт ничего не сохраняет.</p>
-  <div class="qf-ok" role="status"><div><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p><button type="button" class="btn btn-line btn-sm" data-again>Изменить заявку</button></div></div>
+  <fieldset class="qf-row qf-contact"><legend>Где вам удобнее ответить</legend><div class="chips" data-group="messenger"><button type="button" class="chip on" data-v="Telegram" data-ph="@ник или номер телефона">Telegram</button><button type="button" class="chip" data-v="WhatsApp" data-ph="+7 900 000-00-00">WhatsApp</button><button type="button" class="chip" data-v="ВКонтакте" data-ph="Ссылка на страницу, например vk.com/id123">ВКонтакте</button><button type="button" class="chip" data-v="MAX" data-ph="+7 900 000-00-00">MAX</button><button type="button" class="chip" data-v="Звонок" data-ph="+7 900 000-00-00">Звонок</button></div></fieldset>
+  <div class="inp qf-contact"><input id="qp-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text"><label for="qp-k">Ваш контакт</label></div>
+  <input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
+  <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
+  <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
+  <div class="qf-ok" role="status"><div>
+    <div class="qf-lead"><b>Заявка отправлена</b><p>Куратор напишет вам <span data-where></span> в течение 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
+    <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
+    <button type="button" class="btn btn-line btn-sm" data-again>Новая заявка</button></div></div>
 </form>
     </div>
   </div>
@@ -221,14 +228,21 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   <div class="inp"><input id="qs-s" name="subject" value="Контрольная: " placeholder="Экономика, тема про себестоимость" autocomplete="off"><label for="qs-s">Предмет и тема</label></div>
   <fieldset class="qf-row"><legend>Когда сдавать</legend><div class="chips" data-group="deadline"><button type="button" class="chip" data-v="Сегодня">Сегодня</button><button type="button" class="chip" data-v="Завтра">Завтра</button><button type="button" class="chip" data-v="В течение недели">В течение недели</button><button type="button" class="chip" data-v="Позже">Позже</button></div></fieldset>
   <div class="inp"><input id="qs-c" name="comment" placeholder="Объём, антиплагиат, презентация, речь" autocomplete="off"><label for="qs-c">Что ещё важно <small>(можно пропустить)</small></label></div>
-  <button class="btn btn-primary qf-send" type="submit">Отправить куратору в Telegram</button>
-  <p class="agree">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью. Сайт ничего не сохраняет.</p>
-  <div class="qf-ok" role="status"><div><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p><button type="button" class="btn btn-line btn-sm" data-again>Изменить заявку</button></div></div>
+  <fieldset class="qf-row qf-contact"><legend>Где вам удобнее ответить</legend><div class="chips" data-group="messenger"><button type="button" class="chip on" data-v="Telegram" data-ph="@ник или номер телефона">Telegram</button><button type="button" class="chip" data-v="WhatsApp" data-ph="+7 900 000-00-00">WhatsApp</button><button type="button" class="chip" data-v="ВКонтакте" data-ph="Ссылка на страницу, например vk.com/id123">ВКонтакте</button><button type="button" class="chip" data-v="MAX" data-ph="+7 900 000-00-00">MAX</button><button type="button" class="chip" data-v="Звонок" data-ph="+7 900 000-00-00">Звонок</button></div></fieldset>
+  <div class="inp qf-contact"><input id="qs-k" name="contact" placeholder="@ник или номер телефона" autocomplete="tel" inputmode="text"><label for="qs-k">Ваш контакт</label></div>
+  <input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
+  <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
+  <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
+  <div class="qf-ok" role="status"><div>
+    <div class="qf-lead"><b>Заявка отправлена</b><p>Куратор напишет вам <span data-where></span> в течение 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
+    <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
+    <button type="button" class="btn btn-line btn-sm" data-again>Новая заявка</button></div></div>
 </form>
   </div>
 </div>
 <div class="mob-bar" id="mobBar"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="https://t.me/Revengefs" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
 <div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookies"><span>Сайт использует cookies и Яндекс Метрику. <a href="/politika/">Подробнее</a></span><br><button class="btn btn-paper btn-sm" type="button">Понятно</button></div>
-<script src="/assets/js/site.js?v=b15c8598" defer></script>
+<script src="/assets/js/site.js?v=515c632b" defer></script>
 </body>
 </html>
