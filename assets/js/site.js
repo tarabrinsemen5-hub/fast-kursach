@@ -194,7 +194,9 @@
   if (bar) {
     var forms = [].slice.call(document.querySelectorAll('#zayavka, #order'));
     var upd = function () {
-      var hero = document.querySelector('.hero, .page-hero'), past = !hero || hero.getBoundingClientRect().bottom < innerHeight * .35;
+      var hero = document.querySelector('.hero, .page-hero'), cta = document.querySelector('.hero [data-quick]'), past;
+      if (cta) { var c = cta.getBoundingClientRect(); past = !(c.top < innerHeight - 20 && c.bottom > 70); }
+      else past = !hero || hero.getBoundingClientRect().bottom < innerHeight * .35;
       var atForm = forms.some(function (f) { var r = f.getBoundingClientRect(); return r.top < innerHeight * .85 && r.bottom > 80; });
       bar.classList.toggle('show', past && !atForm);
     };

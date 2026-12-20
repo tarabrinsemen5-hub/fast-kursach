@@ -290,13 +290,12 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:560px){.nav .nav-right .btn{display:none}.rv{padding:18px}}
 .foot-h{margin:18px 0 4px;color:var(--paper);font-weight:600;font-size:14px}.prose table{border-collapse:collapse;width:100%;margin-top:12px}.prose td,.prose th{border:1px solid var(--rule);padding:8px 12px;text-align:left;color:#d8d4ce;font-size:16px}.prose th{color:var(--paper)}.cards-list{display:grid;gap:14px;margin-top:18px}.cards-list a{display:block;padding:20px 22px;background:var(--ink-2);border:1px solid var(--rule);border-left:3px solid var(--red);text-decoration:none!important}.cards-list b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;color:var(--paper)}.cards-list span{color:var(--dim);font-size:15px}
 
-/* ===== первый экран: ролик из Блендера ===== */
+/* ===== первый экран: картинка из Блендера ===== */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#050506}
 .hero-media{position:absolute;inset:0}
-.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
-.hero-media video{opacity:0;transition:opacity 1.2s ease}
-.hero-media video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(5,5,6,.93) 0%,rgba(5,5,6,.8) 26%,rgba(5,5,6,.35) 48%,transparent 64%),linear-gradient(180deg,rgba(5,5,6,.7) 0%,transparent 140px),linear-gradient(0deg,var(--ink) 0%,transparent 16%)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+@media (min-width:821px){.hero-media{top:96px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px);mask-image:linear-gradient(180deg,transparent 0,#000 90px)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(5,5,6,.93) 0%,rgba(5,5,6,.8) 26%,rgba(5,5,6,.3) 46%,transparent 54%),linear-gradient(180deg,rgba(5,5,6,.7) 0%,transparent 140px),linear-gradient(0deg,var(--ink) 0%,transparent 16%)}
 .hero-ui{position:absolute;inset:0;z-index:3;display:flex;align-items:center;pointer-events:none}
 .hero-ui .wrap{width:100%}
 .hero-copy{max-width:620px;pointer-events:auto}
@@ -435,9 +434,16 @@ section[id]{scroll-margin-top:56px}
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .hero-ui{position:relative;inset:auto;padding:150px 0 34px}
   .ny .hero-ui{padding-top:170px}
-  .hero-media img,.hero-media video{object-position:50% 30%}
+  .hero-media img{object-position:60% 0}
   .hero::after{background:linear-gradient(0deg,rgba(5,5,6,.97) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.25) 75%,rgba(5,5,6,.6) 100%)}
   .media-credit{display:none}
+}
+/* на телефоне картинка стоит сверху целиком по ширине, текст начинается под экраном ноутбука */
+@media (max-width:700px){
+  .hero-media{bottom:auto;height:200vw}
+  .hero-media img{object-position:50% 0}
+  .hero-ui,.ny .hero-ui{padding-top:max(170px,76vw)}
+  .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.55) 0,transparent 120px,transparent 62vw,rgba(5,5,6,.82) 92vw,#050506 135vw)}
 }
 @media (max-width:560px){
   .hero-title{font-size:clamp(32px,9.5vw,40px)}

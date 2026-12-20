@@ -3,18 +3,8 @@ const CURATOR = 'Revengefs';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
-/* ---------- первый экран: ролик из Блендера и смена подписей ---------- */
+/* ---------- первый экран: смена подписей ---------- */
 (function hero() {
-  const video = document.getElementById('heroVideo');
-  const conn = navigator.connection || {};
-  const small = matchMedia('(max-width: 700px)').matches;
-  if (video && !reduce && !conn.saveData && !/2g/.test(conn.effectiveType || '')) {
-    const base = small ? '/assets/hero/hero-m' : '/assets/hero/hero';
-    video.innerHTML = '<source src="' + base + '.webm" type="video/webm"><source src="' + base + '.mp4" type="video/mp4">';
-    video.addEventListener('playing', () => video.classList.add('on'), { once: true });
-    video.load();
-    const p = video.play(); if (p && p.catch) p.catch(() => {});
-  }
   const note = document.getElementById('heroNote'), status = document.getElementById('heroStatus'), clock = document.getElementById('heroClock');
   const steps = [
     [0, 'Кофе остыл, сдавать завтра, а в Word всё ещё 12-я страница из 34.', 'ты снова не спишь', '03:47'],
