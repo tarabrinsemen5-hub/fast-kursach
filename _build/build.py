@@ -199,6 +199,7 @@ FOOTER = '''<footer>
         <a href="https://t.me/primer_ip" target="_blank" rel="noopener">Пример ИП</a>
         <a href="https://t.me/shpory_studenta_fk" target="_blank" rel="noopener">Шпаргалки</a>
         <a href="https://t.me/Maksimkaa_4K" target="_blank" rel="noopener">Реклама</a>
+        <a href="/usloviya/">Условия работы</a>
         <a href="/politika/">Политика конфиденциальности</a>
       </div>
     </div>

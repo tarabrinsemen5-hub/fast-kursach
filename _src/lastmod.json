@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-20",
-  "hash": "239dce26b343ea28648f9e0166f7e2e4"
+  "hash": "b19c1e6b4dd1a0f46316e1ae4527d192"
  },
  "/diplom-vkr/": {
   "date": "2026-12-20",
@@ -73,7 +73,7 @@
  },
  "/politika/": {
   "date": "2026-12-20",
-  "hash": "161f00e37cd16d63d79d7e64e7ac2e80"
+  "hash": "9b9bddc0826dbaf6e9d914baf0b0524c"
  },
  "/prezentaciya/": {
   "date": "2026-12-20",
@@ -106,5 +106,9 @@
  "/stati/struktura-individualnogo-proekta/": {
   "date": "2026-12-20",
   "hash": "36c32243dae7fa9be3f9068855ad5421"
+ },
+ "/usloviya/": {
+  "date": "2026-12-20",
+  "hash": "f25a9f51bde002d74d3026c17b8f6f7e"
  }
 }
