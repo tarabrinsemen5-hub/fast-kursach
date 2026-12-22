@@ -4,9 +4,9 @@
 заголовки, канал, блок про город и часть вопросов. Цены, скидка, примеры и отзывы общие.
 Если текст главной изменился и замена не нашлась, сборка остановится с ошибкой.
 """
-import copy, json
+import copy, json, re
 
-BASE_CHANNEL = 'https://t.me/fast_kursach'
+BASE_CHANNEL = r'fast_kursach(?!\w)'  # общий канал, но не fast_kursach_nsk
 
 NSK_BLOCK = '''<section id="city" style="padding-top:0">
   <div class="wrap">
@@ -79,7 +79,7 @@ def build(key, channel, meta, ld, body):
     body = swap(body, '<section id="calc"', c['block'] + '<section id="calc"')
     qa = ''.join(f'      <div class="qa"><button type="button">{q}<span class="pm">+</span></button><div class="ans"><div><p>{a}</p></div></div></div>\n' for q, a in c['faq'])
     body = swap(body, '    <div class="faq">\n', '    <div class="faq">\n' + qa)
-    if 'fast_kursach' in body:
+    if re.search(BASE_CHANNEL, body):
         raise SystemExit(f'{key}: в тексте осталась ссылка на общий канал')
 
     m = copy.deepcopy(meta)
