@@ -1,0 +1,39 @@
+# Каждое утро собирает сайт. Если по плану (_build/plan.py) подошла дата, новая статья выходит сама.
+name: Обновления по плану
+on:
+  schedule:
+    - cron: '17 3 * * *' # 06:17 по Москве
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plan.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: plan
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Сборка
+        run: |
+          python3 _build/build.py
+          # отметка раз в месяц: без изменений 60 дней GitHub отключает расписание
+          mkdir -p _tools/plan && date -u +'Расписание работает, %Y-%m' > _tools/plan/status.txt
+      - name: Публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo 'Сегодня обновлений нет'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Обновление по плану $(date -u +%F)"
+          git push origin HEAD:main
+          # пуш от имени Actions не запускает Pages сам, просим собрать явно
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

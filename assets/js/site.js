@@ -26,7 +26,7 @@
   var m = msk.getMonth(), d = msk.getDate();
   var season = (m === 11) || (m === 0 && d <= 14) || /[?&]ny\b/.test(location.search);
   // скидка: −50% по 25 декабря включительно, потом −10% до 31 декабря
-  var sale = m === 11 ? (d <= 25 ? 50 : 10) : 0, saleEnd = d <= 25 ? 25 : 31;
+  var sale = m === 11 && msk.getFullYear() === 2026 ? (d <= 25 ? 50 : 10) : 0, saleEnd = d <= 25 ? 25 : 31;
   root.setAttribute('data-sale', sale);
   if (sale) {
     document.querySelectorAll('.sale-pct').forEach(function (e) { e.textContent = '−' + sale + '%'; });
@@ -34,20 +34,32 @@
     document.querySelectorAll('.sale-end').forEach(function (e) { e.textContent = 'До ' + saleEnd + ' декабря'; });
   }
   if (season) {
-    root.classList.add('ny');
+    root.classList.add('ny', 'bar');
     var promo = document.getElementById('promo');
     if (promo) {
-      if (m === 11) {
+      if (sale) {
         var left = saleEnd - d;
         var word = left % 10 === 1 && left % 100 !== 11 ? 'день' : (left % 10 >= 2 && left % 10 <= 4 && (left % 100 < 10 || left % 100 >= 20) ? 'дня' : 'дней');
         promo.querySelector('[data-left]').textContent = left === 0 ? 'последний день' : 'ещё ' + left + ' ' + word;
       } else {
-        promo.innerHTML = '<b>С Новым годом!</b><span class="hide-s">Работаем и в праздники, отвечаем за 10–30 минут</span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a>';
+        promo.innerHTML = '<b>' + (m === 11 ? 'С наступающим!' : 'С Новым годом!') + '</b><span class="hide-s">Работаем и в праздники, отвечаем за 10–30 минут</span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a>';
       }
     }
-    if (m !== 11) root.classList.add('ny-after');
+    if (!sale) root.classList.add('ny-after');
     garland();
     document.querySelectorAll('[data-snow]').forEach(snow);
+  } else {
+    // сезонные полосы: [с месяц.день, по месяц.день, заголовок, текст, ссылка]
+    var md = (m + 1) * 100 + d, strip = [
+      [115, 210, 'Сессия и пересдачи', 'Горит срок? Срочные работы от 3 часов', '/kursovaya-srochno/'],
+      [315, 414, 'Защита проектов', 'Поможем с индивидуальным проектом и речью', '/individualnyy-proekt/'],
+      [415, 531, 'Сезон курсовых и дипломов', 'Заказывайте заранее: срочные работы стоят дороже', '/predmety/'],
+      [601, 710, 'Летняя практика', 'Оформим отчёт по программе вашего колледжа или вуза', '/otchet-po-praktike/']
+    ].filter(function (s) { return md >= s[0] && md <= s[1]; })[0], line = document.getElementById('promo');
+    if (strip && line) {
+      root.classList.add('bar');
+      line.innerHTML = '<b>' + strip[2] + '</b><span class="hide-s">' + strip[3] + '</span><a href="' + strip[4] + '">Подробнее</a>';
+    }
   }
 
   function garland() {

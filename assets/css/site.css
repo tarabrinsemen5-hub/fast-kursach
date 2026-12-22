@@ -271,7 +271,7 @@ section[id]{scroll-margin-top:56px}
 /* ===== новогодний слой: включается скриптом с 1 декабря по 14 января ===== */
 :root{--gold:#e9b44c;--pine:#2f7a4f}
 .promo{display:none}
-.ny .page-hero{padding-top:170px}
+.bar .page-hero{padding-top:170px}
 .garland{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;overflow:visible}
 .garland svg{display:block;width:100%;height:34px}
 .garland .wire{fill:none;stroke:#2b2b2d;stroke-width:1.4}
@@ -289,7 +289,7 @@ section[id]{scroll-margin-top:56px}
 .ny .calc-ny{display:block}
 .ny-after .ny-badge,.ny-after .calc-ny,.ny-after .sale-line,html:not(.ny) .sale-line{display:none}
 .calc-ny{display:none;font-size:14px;color:var(--gold);font-weight:600;margin:0 0 6px}
-@media (max-width:560px){.promo .hide-s{display:none}.ny .promo{font-size:13px;gap:8px}}
+@media (max-width:560px){.promo .hide-s{display:none}.bar .promo{font-size:13px;gap:8px}}
 
 /* ===== примеры работ ===== */
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -386,7 +386,7 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:820px){
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .hero-ui{position:relative;inset:auto;padding:150px 0 34px}
-  .ny .hero-ui{padding-top:170px}
+  .bar .hero-ui{padding-top:170px}
   .hero-media img{object-position:60% 0}
   .hero::after{background:linear-gradient(0deg,rgba(5,5,6,.97) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.25) 75%,rgba(5,5,6,.6) 100%)}
   .media-credit{display:none}
@@ -395,7 +395,7 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:700px){
   .hero-media{bottom:auto;height:200vw}
   .hero-media img{object-position:50% 0}
-  .hero-ui,.ny .hero-ui{padding-top:max(170px,76vw)}
+  .hero-ui,.bar .hero-ui{padding-top:max(170px,76vw)}
   .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.55) 0,transparent 120px,transparent 62vw,rgba(5,5,6,.82) 92vw,#050506 135vw)}
 }
 @media (max-width:560px){
@@ -432,12 +432,12 @@ html[data-lead] .qf-tg{display:none}
 .logo small{font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--dim);line-height:1.25;padding-left:12px;border-left:1px solid rgba(255,255,255,.14);max-width:150px}
 .nav-links{display:flex;gap:2px;font-size:14.5px;color:#d9d5cf}
 .nav-links a{padding:8px 12px;border-radius:9px;transition:background-color .2s,color .2s}
-.ny .promo{display:flex;position:fixed;top:0;left:0;right:0;z-index:55;height:34px;align-items:center;justify-content:center;gap:12px;padding:0 14px;background:#150f0f;border-bottom:1px solid rgba(233,180,76,.16);color:#d9d2c8;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.bar .promo{display:flex;position:fixed;top:0;left:0;right:0;z-index:55;height:34px;align-items:center;justify-content:center;gap:12px;padding:0 14px;background:#150f0f;border-bottom:1px solid rgba(233,180,76,.16);color:#d9d2c8;font-size:13.5px;white-space:nowrap;overflow:hidden}
 .promo b{font-family:var(--body);font-size:12.5px;font-weight:600;color:#1a1205;background:var(--gold);padding:3px 8px;border-radius:999px;letter-spacing:.01em}
 .promo a{color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(233,180,76,.6)}
 .promo a:hover{text-decoration-color:var(--gold)}
 .promo .sep{opacity:.35}
-.ny .nav{top:34px}
+.bar .nav{top:34px}
 @media (max-width:1100px){.logo small{display:none}}
 @media (max-width:1000px){.nav-links{display:none}}
 @media (min-width:821px){.hero-ui{padding-top:96px}.hero-copy{max-width:660px}}

@@ -21,13 +21,15 @@ import glob, hashlib, html, json, os, re, datetime
 
 import sys
 sys.dont_write_bytecode = True
-import cities, predmety, raboty
+import cities, plan, predmety, raboty
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
 SITE = 'https://xn----7sbeb3byaekfefme3j9b.xn--p1ai'
 CURATOR = 'https://t.me/Revengefs'
-TODAY = datetime.date.today().isoformat()
+# дата по Москве; SITE_DATE=2027-03-10 показывает, каким сайт будет в этот день
+TODAY = os.environ.get('SITE_DATE') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
+SALE_END = '2026-12-31'  # после этой даты скидка уходит и из кода страниц
 MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
 
 
@@ -90,6 +92,11 @@ def reviews_html(arg):
 
 
 def expand(body):
+    body = body.replace('<!--@plan-->\n', plan.cards(TODAY) if CONFIG.get('plan') else '')
+    if TODAY > SALE_END:
+        body = re.sub(r'<span class="ny-badge sale-pct">[^<]*</span>', '', body)
+        body = re.sub(r'<span class="sale-line">.*?</span>\.</span>', '', body)
+        body = re.sub(r'\s*<div class="calc-ny">.*?</div>', '', body)
     body = re.sub(r'<!--@raboty (\w+)-->\n', lambda m: raboty.links(m.group(1)) if CONFIG.get('raboty') else '', body)
     body = re.sub(r'<!--@qform ([\w-]+)-->', lambda m: qform(m.group(1)), body)
     body = re.sub(r'<!--@works ?([^>]*?)-->', lambda m: works_html(m.group(1)), body)
@@ -155,6 +162,9 @@ def sheet(meta):
 </div>'''
 
 
+PROMO = '' if TODAY > SALE_END else '<b class="sale-pct">−50%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span>'
+
+
 def nav(home):
     p = '' if home else '/'
     links = [('prices', 'Цены'), ('works', 'Примеры'), ('reviews', 'Отзывы'), ('how', 'Как заказать'), ('faq', 'Вопросы')]
@@ -164,7 +174,7 @@ def nav(home):
         top = top.replace(f'<a href="/#faq">Вопросы</a>', '<a href="/stati/">Статьи</a>')
         mob += '<a href="/stati/">Статьи</a>'
     solid = '' if home else ' solid" data-solid="1'
-    return f'''<div class="promo" id="promo"><b class="sale-pct">−50%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
+    return f'''<div class="promo" id="promo">{PROMO}<a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
 <nav class="nav{solid}" id="nav">
   <div class="wrap">
     <a href="{'#top' if home else '/'}" class="logo">Fast<i>Kursach</i><small>курсовые, дипломы и&nbsp;отчёты</small></a>
@@ -234,7 +244,7 @@ FOOTER = '''<footer>
     </div>
     <p class="fine">Работы предоставляются как образец для самостоятельной подготовки. Решение об использовании материала и соблюдение правил учебного заведения остаются за заказчиком. © 2026 Fast Kursach</p>
   </div>
-</footer>'''
+</footer>'''.replace('© 2026', '© ' + TODAY[:4])
 
 COOKIE = '''<div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookies"><span>Сайт использует cookies и Яндекс Метрику. <a href="/politika/">Подробнее</a></span><br><button class="btn btn-paper btn-sm" type="button">Понятно</button></div>'''
 
@@ -299,7 +309,9 @@ def page(meta, ld, body):
 
 
 def read_src(path):
-    s = open(path).read()
+    y, m = int(TODAY[:4]), int(TODAY[5:7])
+    # учебный год переключается в июле, «в 2026 году» из заголовка про ГОСТ уходит вместе с годом
+    s = open(path).read().replace('{{учебный год}}', f'{y}–{y + 1}' if m >= 7 else f'{y - 1}–{y}').replace('{{в 2026 году}}', ' в 2026 году' if y == 2026 else '')
     meta = json.loads(re.search(r'<!--meta\n(.*?)\n-->', s, re.S).group(1))
     ld = re.search(r'<!--ld\n(.*?)\n-->', s, re.S).group(1)
     json.loads(ld)  # проверка, что JSON-LD не сломан
@@ -316,6 +328,7 @@ def main():
     pages += [cities.build(k, CONFIG['cities'][k]['channel'], *base) for k in live_cities()]
     pages += predmety.pages()
     if CONFIG.get('raboty'): pages += raboty.pages()
+    if CONFIG.get('plan'): pages += plan.pages(TODAY)
     for meta, ld, body in pages:
         out = page(meta, ld, body)
         rel = meta['path'].strip('/')
