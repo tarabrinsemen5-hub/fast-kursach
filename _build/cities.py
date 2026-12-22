@@ -44,11 +44,14 @@ CITIES = {
             'og_description': 'Для вузов и колледжей Новосибирска: по вашей методичке, от 3 часов, предоплата 30%, гарантия до защиты.',
             'priority': '0.9',
         },
+        # цена на главной -> цена в городе
+        'prices': {'1000': '1500', '1500': '2000', '2500': '3500'},
         'block': NSK_BLOCK,
         'faq': NSK_FAQ,
         'text': [
+            ('Считаем по минимальным ценам из канала.', 'Считаем по минимальным ценам для Новосибирска.'),
             ('Курсовая работа на заказ от 2000 ₽ для колледжа и вуза, срок от 3 часов', 'Курсовая работа на заказ в Новосибирске от 2000 ₽, срок от 3 часов'),
-            ('Сколько стоит работа', 'Цены на работы в Новосибирске'),
+            ('Цены не поменялись, а качество улучшилось', 'Цены на работы в Новосибирске'),
             ('для студентов любых колледжей, вузов и университетов. Итог', 'для студентов вузов, колледжей и техникумов Новосибирска. Итог'),
             (' · <a href="/proekt-bgk/"><b>проект для студентов БГК</b></a>', ''),
             ('Сверху свежие. Каждый отзыв', 'Сверху свежие. Канал с отзывами общий для всех городов. Каждый отзыв'),
@@ -62,6 +65,19 @@ CITIES = {
 }
 
 
+def _reprice(s, table):
+    """Меняет цены главной на цены города за один проход, чтобы 1000 -> 1500 не стало 2000."""
+    def one(m):
+        if m[2] not in table:
+            raise SystemExit(f'город: для цены {m[2]} на главной не задана цена города')
+        return m[1] + table[m[2]]
+    s = re.sub(r'((?:от|От) |"price": "|data-price=")(\d{4})(?=[ "])', one, s)
+    # калькулятор до запуска скрипта: курсовая и 30% от неё
+    base = int(re.search(r'class="chip on" type="button" data-price="(\d+)"', s)[1]) if 'id="price"' in s else 0
+    s = re.sub(r'(id="price">от )[\d ]+(?= ₽)', lambda m: m[1] + f'{base:,}'.replace(',', ' '), s)
+    return re.sub(r'(id="pre">от )[\d ]+(?= ₽)', lambda m: m[1] + str(round(base * .3)), s)
+
+
 def build(key, channel, meta, ld, body):
     c = CITIES[key]
     nick = channel.rstrip('/').split('/')[-1]
@@ -73,6 +89,8 @@ def build(key, channel, meta, ld, body):
             raise SystemExit(f'{key}: на главной не нашлось ровно одно место для замены: {old[:60]}')
         return s.replace(old, new)
 
+    if c.get('prices'):
+        body, ld = _reprice(body, c['prices']), _reprice(ld, c['prices'])
     for old, new in c['text']:
         body = swap(body, old, new.replace('{url}', channel).replace('{label}', label))
     body = swap(body, '<section id="calc"', c['block'] + '<section id="calc"')

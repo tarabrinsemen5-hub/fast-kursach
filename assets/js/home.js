@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
 const priceEl = document.getElementById('price'), preEl = document.getElementById('pre'), noteEl = document.getElementById('priceNote'), refEl = document.getElementById('ref');
-let base = 2000, urgent = false, shown = 2000;
+let base = +document.querySelector('#typeChips .on').dataset.price, urgent = false, shown = base;   // у городов свои цены
 const fmtR = v => v.toLocaleString('ru-RU') + ' ₽';
 function calc() {
   const nyOn = root.classList.contains('ny') && !root.classList.contains('ny-after');
