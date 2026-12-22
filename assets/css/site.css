@@ -30,6 +30,7 @@
   --rule:#2a2a2c;      /* линейки */
   --paper:#f2f0ec;     /* основной текст, тёплый белый */
   --dim:#b3afa9;       /* второстепенный текст */
+  --red-t:#ef4d58;     /* тот же красный для мелкого текста: читается на чёрном */
   --red:#d8202f;       /* единственный акцент */
   --display:"Oswald","Arial Narrow",Arial,sans-serif;
   --body:"Onest","Segoe UI",Arial,sans-serif;
@@ -101,7 +102,7 @@ section{padding-block:96px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--paper)}
 .step{padding:22px 22px 0 0}
 .step+.step{padding-left:22px;border-left:1px solid var(--rule)}
-.step-num{font-size:14px;font-weight:600;color:var(--red);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.step-num{font-size:14px;font-weight:600;color:var(--red-t);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
 .step h3{font-size:19px;text-transform:uppercase;margin-bottom:6px}
 .step p{color:var(--dim);font-size:15px}
 .template{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
@@ -132,7 +133,7 @@ section{padding-block:96px}
 .calc-result small{font-size:13px;font-weight:600;color:#d8d4ce;text-transform:uppercase;letter-spacing:.08em}
 .calc-price{font-family:var(--display);font-weight:700;font-size:clamp(42px,5vw,64px);line-height:1.05;margin:6px 0 4px}
 .calc-pre{font-size:15px;margin-bottom:6px}
-.calc-pre b{color:var(--red);font-weight:600}
+.calc-pre b{color:var(--red-t);font-weight:600}
 .calc-result p{color:var(--dim);font-size:14px;margin-bottom:22px}
 .calc-result .btn{align-self:flex-start}
 
@@ -166,7 +167,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
 form .full{grid-column:1/-1}
 .inp{display:grid;gap:6px}
 .inp label{font-size:14px;font-weight:500;color:#e3e0da;order:-1}
-.inp input::placeholder,.inp textarea::placeholder{color:#6f6c68}
+.inp input::placeholder,.inp textarea::placeholder{color:#918d88}
 .inp input,.inp select,.inp textarea{width:100%;padding:13px 14px;border-radius:10px;background:var(--ink-2);border:1px solid #3a383b;outline:none;transition:border-color .2s;font-size:15px}
 .inp select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .inp select option{background:#141415}
@@ -250,7 +251,7 @@ section[id]{scroll-margin-top:56px}
 .sec-head p a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
 .all-rv{display:inline-flex;gap:10px;margin-top:6px;font-weight:600;border-bottom:1px solid var(--red);padding-bottom:4px}
 .all-rv:hover{color:#fff}
-.calc-urg{display:none;font-size:14px;color:var(--red);font-weight:600;margin:-2px 0 6px}
+.calc-urg{display:none;font-size:14px;color:var(--red-t);font-weight:600;margin:-2px 0 6px}
 .urgent .calc-urg{display:block}
 @media (max-width:1000px){.burger{display:block}}
 @media (max-width:560px){.nav .nav-right .btn{display:none}.rv{padding:18px}}
@@ -536,3 +537,8 @@ button,a,.chip,.offer a{-webkit-tap-highlight-color:transparent}
 .ny .nav .logo::before{content:"";position:absolute;left:-8px;top:-13px;width:30px;height:26px;pointer-events:none;transform:rotate(-16deg);transform-origin:40% 90%;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 26C7 14 15 5 27 5c5 0 9 4 9 9-3-2-6-2-9 0-1 4-1 8 0 12z' fill='%23d8202f'/%3E%3Cpath d='M27 5c5 0 9 4 9 9-3-2-6-2-9 0-1 4-1 8 0 12h-6c0-8 2-16 6-21z' fill='%23a8121f'/%3E%3Crect x='2' y='22.5' width='28' height='8.5' rx='4.25' fill='%23f4f1ec'/%3E%3Ccircle cx='36' cy='14.5' r='4.2' fill='%23f4f1ec'/%3E%3C/svg%3E") no-repeat center/contain;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+
+.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--paper);color:#0b0b0c;border-radius:8px;font-weight:600}
+.skip:focus{top:8px}
+main{scroll-margin-top:100px}
+main:focus{outline:none}

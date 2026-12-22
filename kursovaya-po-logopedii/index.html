@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=9af85ecf">
+<link rel="stylesheet" href="/assets/css/site.css?v=7c8d7950">
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808650','ym');
 ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
@@ -95,7 +95,8 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114808650" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<div class="promo" id="promo"><b class="sale-pct">−50%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a></div>
+<a class="skip" href="#main">К содержанию</a>
+<div class="promo" id="promo" role="region" aria-label="Объявление"><b class="sale-pct">−50%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="https://t.me/Revengefs" target="_blank" rel="noopener">Написать куратору</a></div>
 <nav class="nav solid" data-solid="1" id="nav">
   <div class="wrap">
     <a href="/" class="logo">Fast<i>Kursach</i><small>курсовые, дипломы и&nbsp;отчёты</small></a>
@@ -108,7 +109,7 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   </div>
   <div class="mmenu" id="mmenu"><div class="wrap"><a href="/#prices">Цены</a><a href="/#calc">Калькулятор</a><a href="/#works">Примеры работ</a><a href="/#reviews">Отзывы</a><a href="/#how">Как заказать</a><a href="/#guarantee">Гарантии</a><a href="/#faq">Вопросы</a><a href="/stati/">Статьи</a><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="https://t.me/Revengefs" target="_blank" rel="noopener" class="btn btn-line">Написать в Telegram</a></div></div>
 </nav>
-<main>
+<main id="main" tabindex="-1">
 <header class="page-hero" data-snow="0.6">
   <div class="wrap">
     <div class="crumbs"><a href="/">Главная</a> / <a href="/predmety/">Предметы</a> / Логопедия</div>
@@ -167,7 +168,7 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-busy">Отправляем…</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
   <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
   <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
-  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
+  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg href="https://t.me/Revengefs" target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
   <div class="qf-ok" role="status"><div>
     <div class="qf-lead"><div class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Ваша заявка передана куратору</b><p>Ожидайте скорого ответа: куратор напишет вам <span data-where></span>, обычно за 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
     <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
@@ -247,7 +248,7 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-busy">Отправляем…</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
   <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
   <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
-  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
+  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg href="https://t.me/Revengefs" target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
   <div class="qf-ok" role="status"><div>
     <div class="qf-lead"><div class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Ваша заявка передана куратору</b><p>Ожидайте скорого ответа: куратор напишет вам <span data-where></span>, обычно за 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
     <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="https://t.me/Revengefs" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
@@ -255,7 +256,7 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </form>
   </div>
 </div>
-<div class="mob-bar" id="mobBar"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="https://t.me/Revengefs" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
+<div class="mob-bar" id="mobBar" role="region" aria-label="Быстрый заказ"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="https://t.me/Revengefs" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
 <div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookies"><span>Сайт использует cookies и Яндекс Метрику. <a href="/politika/">Подробнее</a></span><br><button class="btn btn-paper btn-sm" type="button">Понятно</button></div>
 <script src="/assets/js/site.js?v=1a121637" defer></script>
 </body>

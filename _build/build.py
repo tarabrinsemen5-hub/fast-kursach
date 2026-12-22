@@ -130,7 +130,7 @@ def qform(uid, typ='Курсовая', subject=''):
   <button class="btn btn-primary qf-send" type="submit"><span class="qf-lead">Отправить заявку</span><span class="qf-busy">Отправляем…</span><span class="qf-tg">Отправить куратору в Telegram</span></button>
   <p class="agree qf-lead">Куратор напишет вам в выбранный мессенджер, обычно за 10–30 минут, даже ночью. Нажимая кнопку, вы соглашаетесь на обработку контакта по <a href="/politika/">политике конфиденциальности</a>.</p>
   <p class="agree qf-tg">Откроется Telegram с готовым текстом заявки, останется нажать «Отправить» и приложить методичку. Отвечаем за 10–30 минут, даже ночью.</p>
-  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
+  <div class="qf-fail" role="alert" hidden><b>Заявка не отправилась</b><p>Связь с сервером прервалась. Отправьте ту же заявку куратору в Telegram, текст уже готов.</p><a class="btn btn-primary btn-sm" data-tg href="{CURATOR}" target="_blank" rel="noopener">Открыть Telegram с заявкой</a></div>
   <div class="qf-ok" role="status"><div>
     <div class="qf-lead"><div class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Ваша заявка передана куратору</b><p>Ожидайте скорого ответа: куратор напишет вам <span data-where></span>, обычно за 10–30 минут. Подготовьте методичку, её попросят первой.</p></div>
     <div class="qf-tg"><b>Telegram открывается</b><p>Текст заявки уже скопирован. Если чат не открылся, напишите <a href="{CURATOR}" target="_blank" rel="noopener">@Revengefs</a> и вставьте текст.</p></div>
@@ -174,7 +174,8 @@ def nav(home):
         top = top.replace(f'<a href="/#faq">Вопросы</a>', '<a href="/stati/">Статьи</a>')
         mob += '<a href="/stati/">Статьи</a>'
     solid = '' if home else ' solid" data-solid="1'
-    return f'''<div class="promo" id="promo">{PROMO}<a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
+    return f'''<a class="skip" href="#main">К содержанию</a>
+<div class="promo" id="promo" role="region" aria-label="Объявление">{PROMO}<a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
 <nav class="nav{solid}" id="nav">
   <div class="wrap">
     <a href="{'#top' if home else '/'}" class="logo">Fast<i>Kursach</i><small>курсовые, дипломы и&nbsp;отчёты</small></a>
@@ -264,13 +265,15 @@ def page(meta, ld, body):
     css = f'/assets/css/site.css?v={ver("/assets/css/site.css")}'
     scripts = [f'/assets/js/site.js?v={ver("/assets/js/site.js")}'] + [f'{s}?v={ver(s)}' for s in meta.get('scripts', [])]
     pre = meta.get('preload', '')
+    title = meta['title']
+    if len(title) > 70: title = title.replace(' | Курсовая-быстро.рф', '')  # длинный заголовок поиск обрежет
     noindex = '<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''
     return f'''<!doctype html>
 <html lang="ru"{(' data-lead="' + esc(CONFIG['lead_endpoint']) + '"') if CONFIG.get('lead_endpoint') else ''}{city}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(meta['title'])}</title>
+<title>{esc(title)}</title>
 <meta name="description" content="{esc(meta['description'])}">
 {noindex}<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -297,10 +300,10 @@ def page(meta, ld, body):
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114808650" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 {nav(home)}
-{expand(body).strip().replace('</main>', ('' if home or meta.get('no_quick') else quick_section(meta) + chr(10)) + '</main>')}
+{expand(body).strip().replace('<main', '<main id="main" tabindex="-1"', 1).replace('</main>', ('' if home or meta.get('no_quick') else quick_section(meta) + chr(10)) + '</main>')}
 {foot}
 {sheet(meta)}
-<div class="mob-bar" id="mobBar"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
+<div class="mob-bar" id="mobBar" role="region" aria-label="Быстрый заказ"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
 {COOKIE}
 {''.join(f'<script src="{s}" defer></script>' for s in scripts)}
 </body>
