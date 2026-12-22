@@ -25,12 +25,20 @@
   var msk = new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000);
   var m = msk.getMonth(), d = msk.getDate();
   var season = (m === 11) || (m === 0 && d <= 14) || /[?&]ny\b/.test(location.search);
+  // скидка: −50% по 25 декабря включительно, потом −10% до 31 декабря
+  var sale = m === 11 ? (d <= 25 ? 50 : 10) : 0, saleEnd = d <= 25 ? 25 : 31;
+  root.setAttribute('data-sale', sale);
+  if (sale) {
+    document.querySelectorAll('.sale-pct').forEach(function (e) { e.textContent = '−' + sale + '%'; });
+    document.querySelectorAll('.sale-num').forEach(function (e) { e.textContent = sale + '%'; });
+    document.querySelectorAll('.sale-end').forEach(function (e) { e.textContent = 'До ' + saleEnd + ' декабря'; });
+  }
   if (season) {
     root.classList.add('ny');
     var promo = document.getElementById('promo');
     if (promo) {
       if (m === 11) {
-        var left = 31 - d;
+        var left = saleEnd - d;
         var word = left % 10 === 1 && left % 100 !== 11 ? 'день' : (left % 10 >= 2 && left % 10 <= 4 && (left % 100 < 10 || left % 100 >= 20) ? 'дня' : 'дней');
         promo.querySelector('[data-left]').textContent = left === 0 ? 'последний день' : 'ещё ' + left + ' ' + word;
       } else {
@@ -162,7 +170,7 @@
         form.querySelector('.qf-fail').hidden = true;
         if (form.website.value || Date.now() - t0 < 2500) return; // боты
         var btn = form.querySelector('.qf-send'); btn.disabled = true; btn.classList.add('busy');
-        var data = { type: type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: ny, page: location.pathname, ref: document.referrer.slice(0, 200) };
+        var data = { type: ny ? type + ' (новогодняя скидка ' + root.getAttribute('data-sale') + '%)' : type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: false, sale: ny ? +root.getAttribute('data-sale') : 0, page: location.pathname, ref: document.referrer.slice(0, 200) };
         fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json(); })
           .then(function (r) {
@@ -186,7 +194,7 @@
       function tgText() {
         var lines = ['Здравствуйте! Заявка с сайта.', '', 'Работа: ' + type, 'Предмет и тема: ' + (subj || 'напишу в чате'), 'Срок: ' + dl];
         if (com) lines.push('Ещё: ' + com);
-        if (ny) lines.push('Новогодняя скидка 10%');
+        if (ny) lines.push('Новогодняя скидка ' + root.getAttribute('data-sale') + '%');
         lines.push('', 'Методичку пришлю следующим сообщением.');
         return lines.join('\n');
       }

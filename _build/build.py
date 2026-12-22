@@ -152,7 +152,7 @@ def nav(home):
         top = top.replace(f'<a href="/#faq">Вопросы</a>', '<a href="/stati/">Статьи</a>')
         mob += '<a href="/stati/">Статьи</a>'
     solid = '' if home else ' solid" data-solid="1'
-    return f'''<div class="promo" id="promo"><b>−10%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
+    return f'''<div class="promo" id="promo"><b class="sale-pct">−50%</b><span><span class="hide-s">Новогодняя скидка </span>на все работы</span><span data-left class="hide-s"></span><a href="{CURATOR}" target="_blank" rel="noopener">Написать куратору</a></div>
 <nav class="nav{solid}" id="nav">
   <div class="wrap">
     <a href="{'#top' if home else '/'}" class="logo">Fast<i>Kursach</i><small>курсовые, дипломы и&nbsp;отчёты</small></a>

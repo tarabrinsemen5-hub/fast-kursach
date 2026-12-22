@@ -287,6 +287,7 @@ section[id]{scroll-margin-top:56px}
 .ny-badge{display:none}
 .ny .ny-badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:3px;background:var(--gold);color:#1a1205;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:middle;text-transform:none}
 .ny .calc-ny{display:block}
+.ny-after .ny-badge,.ny-after .calc-ny,.ny-after .sale-line,html:not(.ny) .sale-line{display:none}
 .calc-ny{display:none;font-size:14px;color:var(--gold);font-weight:600;margin:0 0 6px}
 @media (max-width:560px){.promo .hide-s{display:none}.ny .promo{font-size:13px;gap:8px}}
 

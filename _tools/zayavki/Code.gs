@@ -33,7 +33,7 @@ function doPost(e) {
     var row = {
       time: Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm'),
       type: f(d.type, 60), subject: f(d.subject), deadline: f(d.deadline, 40), comment: f(d.comment, 500),
-      messenger: f(d.messenger, 20), contact: contact, page: f(d.page, 100), ny: d.ny ? 'да' : ''
+      messenger: f(d.messenger, 20), contact: contact, page: f(d.page, 100), ny: d.ny ? 'да' : '', sale: Number(d.sale) || 0
     };
 
     sendTelegram_(row);
@@ -52,7 +52,7 @@ function sendTelegram_(r) {
   var lines = [
     '🆕 Заявка с сайта · ' + r.time,
     '',
-    '📄 ' + r.type + (r.ny ? ' (новогодняя скидка 10%)' : ''),
+    '📄 ' + r.type + (r.ny ? ' (новогодняя скидка ' + (r.sale || 10) + '%)' : ''),
     '📚 ' + (r.subject || 'предмет не указан'),
     '⏰ Срок: ' + r.deadline
   ];

@@ -8,7 +8,8 @@ let base = 1500, urgent = false, shown = 1500;
 const fmtR = v => v.toLocaleString('ru-RU') + ' ₽';
 function calc() {
   const nyOn = root.classList.contains('ny') && !root.classList.contains('ny-after');
-  const target = Math.round(base * (refEl.checked || nyOn ? .9 : 1));
+  const off = Math.max(refEl.checked ? 10 : 0, nyOn ? +(root.getAttribute('data-sale') || 0) : 0);   // скидки не складываются, берём большую
+  const target = Math.round(base * (1 - off / 100));
   noteEl.textContent = urgent ? 'Срочный заказ стоит дороже, точную сумму назовёт куратор. Остаток 70% после проверки.' : 'Остаток 70% после того, как вы получите и проверите работу.';
   priceEl.closest('.calc-result').classList.toggle('urgent', urgent);
   priceEl.classList.add('bump'); setTimeout(() => priceEl.classList.remove('bump'), 200);
