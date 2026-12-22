@@ -81,7 +81,11 @@ def works_html(arg):
 
 
 def reviews_html(arg):
-    items = reviews[:int(arg)] if (arg or '').strip() else reviews
+    arg = (arg or '').strip()
+    if arg.startswith('ids='):
+        items = [r for i in arg[4:].split(',') for r in reviews if r['id'] == int(i)]
+    else:
+        items = reviews[:int(arg)] if arg else reviews
     out = ['<div class="reviews">']
     for r in items:
         y, m = int(r['date'][:4]), int(r['date'][5:7])
