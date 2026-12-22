@@ -171,22 +171,23 @@
         if (form.website.value || Date.now() - t0 < 2500) return; // боты
         var btn = form.querySelector('.qf-send'); btn.disabled = true; btn.classList.add('busy');
         var data = { type: ny ? type + ' (новогодняя скидка ' + root.getAttribute('data-sale') + '%)' : type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: false, sale: ny ? +root.getAttribute('data-sale') : 0, page: location.pathname, ref: document.referrer.slice(0, 200) };
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        // самолётик улетает сразу, заявка уходит параллельно: Apps Script отвечает 2–6 секунд
+        form.querySelector('[data-where]').textContent = msg === 'Звонок' ? 'или позвонит' : 'в ' + msg;
+        var ok = form.querySelector('.qf-ok'), failed = false;
+        var showFail = function () {
+          failed = true; ok.classList.remove('show');
+          var fail = form.querySelector('.qf-fail'), a = fail.querySelector('[data-tg]');
+          a.href = 'https://t.me/' + CUR + '?text=' + encodeURIComponent(tgText());
+          fail.hidden = false; a.focus();
+          goal('lead_fail');
+        };
+        flyPlane(btn, function () { if (!failed) ok.classList.add('show'); btn.disabled = false; btn.classList.remove('busy'); });
+        var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+        fetch(endpoint, { method: 'POST', keepalive: true, signal: ctl && ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json(); })
-          .then(function (r) {
-            if (!r || !r.ok) throw new Error(r && r.error || 'fail');
-            form.querySelector('[data-where]').textContent = msg === 'Звонок' ? 'или позвонит' : 'в ' + msg;
-            goal('lead_sent');
-            flyPlane(btn, function () { form.querySelector('.qf-ok').classList.add('show'); });
-          })
-          .catch(function () {
-            // сервер не ответил: даём ссылку на Telegram с готовым текстом (сам браузер окно без клика не откроет)
-            var fail = form.querySelector('.qf-fail'), a = fail.querySelector('[data-tg]');
-            a.href = 'https://t.me/' + CUR + '?text=' + encodeURIComponent(tgText());
-            fail.hidden = false; a.focus();
-            goal('lead_fail');
-          })
-          .then(function () { btn.disabled = false; btn.classList.remove('busy'); });
+          .then(function (r) { if (!r || !r.ok) throw new Error(r && r.error || 'fail'); goal('lead_sent'); })
+          .catch(showFail)
+          .then(function () { clearTimeout(timer); });
         return;
       }
       openTg();
