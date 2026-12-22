@@ -21,7 +21,7 @@ import glob, hashlib, html, json, os, re, datetime
 
 import sys
 sys.dont_write_bytecode = True
-import cities, predmety
+import cities, predmety, raboty
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -90,6 +90,7 @@ def reviews_html(arg):
 
 
 def expand(body):
+    body = re.sub(r'<!--@raboty (\w+)-->\n', lambda m: raboty.links(m.group(1)) if CONFIG.get('raboty') else '', body)
     body = re.sub(r'<!--@qform ([\w-]+)-->', lambda m: qform(m.group(1)), body)
     body = re.sub(r'<!--@works ?([^>]*?)-->', lambda m: works_html(m.group(1)), body)
     body = body.replace('<header class="page-hero">', '<header class="page-hero" data-snow="0.6">')
@@ -314,6 +315,7 @@ def main():
     base = next(p for p in pages if p[0]['path'] == '/')
     pages += [cities.build(k, CONFIG['cities'][k]['channel'], *base) for k in live_cities()]
     pages += predmety.pages()
+    if CONFIG.get('raboty'): pages += raboty.pages()
     for meta, ld, body in pages:
         out = page(meta, ld, body)
         rel = meta['path'].strip('/')

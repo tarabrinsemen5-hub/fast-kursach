@@ -3,9 +3,49 @@
   "date": "2026-12-22",
   "hash": "27eca9a1c1d61d1b22b378ca71dcd7b2"
  },
+ "/diplom-po-buhuchetu/": {
+  "date": "2026-12-22",
+  "hash": "12c41fa7c09da2769fa2fb965cc61467"
+ },
+ "/diplom-po-ekonomike/": {
+  "date": "2026-12-22",
+  "hash": "5367ee7697960052e01f594547ab2de8"
+ },
+ "/diplom-po-informatike/": {
+  "date": "2026-12-22",
+  "hash": "5b45396430b3d138b8172038a30d1cac"
+ },
+ "/diplom-po-marketingu/": {
+  "date": "2026-12-22",
+  "hash": "8fe6575fd40d6cbe5c7d3bb6bd36fe77"
+ },
+ "/diplom-po-menedzhmentu/": {
+  "date": "2026-12-22",
+  "hash": "63308fecb4b6bee15d997e88b9060851"
+ },
+ "/diplom-po-pedagogike/": {
+  "date": "2026-12-22",
+  "hash": "3e0bfc2325d5a59e8a94cd0f224c4e5f"
+ },
+ "/diplom-po-psihologii/": {
+  "date": "2026-12-22",
+  "hash": "13a66e4535e1c4fc70b456703db22d8e"
+ },
+ "/diplom-po-sestrinskomu-delu/": {
+  "date": "2026-12-22",
+  "hash": "2e5d729ad126abcf16c3c5d3ff1a213e"
+ },
+ "/diplom-po-stroitelstvu/": {
+  "date": "2026-12-22",
+  "hash": "df278035822cb77eaa77ba7605a8c23c"
+ },
+ "/diplom-po-yurisprudencii/": {
+  "date": "2026-12-22",
+  "hash": "068851ff9dee16b6a9227dd1be966d56"
+ },
  "/diplom-vkr/": {
   "date": "2026-12-22",
-  "hash": "9fe1b5a719c96a8c404971cd29acbfb0"
+  "hash": "0f1fa5452c32493380eccf512fe828cd"
  },
  "/individualnyy-proekt/": {
   "date": "2026-12-22",
@@ -121,7 +161,7 @@
  },
  "/kursovaya-po-povarskomu-delu/": {
   "date": "2026-12-22",
-  "hash": "dbed016c0616c1047678a012c1b89b48"
+  "hash": "1a862d3ef8e2eefc4b633d7df5d43e47"
  },
  "/kursovaya-po-pravu/": {
   "date": "2026-12-22",
@@ -194,6 +234,46 @@
  "/novosibirsk/": {
   "date": "2026-12-22",
   "hash": "103bb90fe6a52a122d35b9b97475d62a"
+ },
+ "/otchet-po-praktike-v-administracii/": {
+  "date": "2026-12-22",
+  "hash": "ec0edeb09d7ab9c0431f873a18cb9b8f"
+ },
+ "/otchet-po-praktike-v-apteke/": {
+  "date": "2026-12-22",
+  "hash": "5309f2ba760bfd11eedf8bddafa3ec6b"
+ },
+ "/otchet-po-praktike-v-avtoservise/": {
+  "date": "2026-12-22",
+  "hash": "af86ec0f42f6a47ad81191629f9ecfaa"
+ },
+ "/otchet-po-praktike-v-banke/": {
+  "date": "2026-12-22",
+  "hash": "ad24f89234bba8108cc4b8fdc46c2762"
+ },
+ "/otchet-po-praktike-v-bolnice/": {
+  "date": "2026-12-22",
+  "hash": "7f9b979963ef7a98baca530c4c192c41"
+ },
+ "/otchet-po-praktike-v-buhgalterii/": {
+  "date": "2026-12-22",
+  "hash": "7955ff820681ad30c99f9b91e5f6e20c"
+ },
+ "/otchet-po-praktike-v-detskom-sadu/": {
+  "date": "2026-12-22",
+  "hash": "0e71cfde78559653f7aac6d04e15df72"
+ },
+ "/otchet-po-praktike-v-magazine/": {
+  "date": "2026-12-22",
+  "hash": "544fab8403cfa0fc68c4eb2ed34f461d"
+ },
+ "/otchet-po-praktike-v-shkole/": {
+  "date": "2026-12-22",
+  "hash": "cc65cb25dd4afce86e3da2a7453e2e08"
+ },
+ "/otchet-po-praktike-v-sude/": {
+  "date": "2026-12-22",
+  "hash": "b592dc77dac971aa29f8e01311389d6a"
  },
  "/otchet-po-praktike/": {
   "date": "2026-12-22",
