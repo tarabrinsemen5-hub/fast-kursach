@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-22",
-  "hash": "9f0628dbc26f7aa2406fe812619d3d27"
+  "hash": "27eca9a1c1d61d1b22b378ca71dcd7b2"
  },
  "/diplom-vkr/": {
   "date": "2026-12-22",
@@ -19,17 +19,85 @@
   "date": "2026-12-22",
   "hash": "e9221463a2a2a5d52aad4d3b656ed3c3"
  },
+ "/kursovaya-po-agronomii/": {
+  "date": "2026-12-22",
+  "hash": "49569b5c8d86dc4265ca591b17fd43ae"
+ },
+ "/kursovaya-po-avtomobilyam/": {
+  "date": "2026-12-22",
+  "hash": "1eab5436c7706708393656728e3d4875"
+ },
+ "/kursovaya-po-bankovskomu-delu/": {
+  "date": "2026-12-22",
+  "hash": "4b3013e2e73aa912bb6ecc9151accf1f"
+ },
+ "/kursovaya-po-bazam-dannyh/": {
+  "date": "2026-12-22",
+  "hash": "08b27bf9d31c929df1e404f88000fa80"
+ },
  "/kursovaya-po-buhuchetu/": {
   "date": "2026-12-22",
   "hash": "29ba13f42df34529bd232bc18a179329"
+ },
+ "/kursovaya-po-doshkolnoy-pedagogike/": {
+  "date": "2026-12-22",
+  "hash": "46cdcb1db4afb18547eac36b483c35bc"
+ },
+ "/kursovaya-po-ekologii/": {
+  "date": "2026-12-22",
+  "hash": "45d779d63e410dc7f485631f742668d2"
  },
  "/kursovaya-po-ekonomike/": {
   "date": "2026-12-22",
   "hash": "3bcd1a72e667430f5afdaf8939db5ac7"
  },
+ "/kursovaya-po-elektrosnabzheniyu/": {
+  "date": "2026-12-22",
+  "hash": "314c4a97043e70d738b94305707df8ca"
+ },
+ "/kursovaya-po-farmacii/": {
+  "date": "2026-12-22",
+  "hash": "e50c8346c7799bd1fc5447aacdbe68f6"
+ },
+ "/kursovaya-po-finansam/": {
+  "date": "2026-12-22",
+  "hash": "deea28ff32e2335e482d4719a167b871"
+ },
+ "/kursovaya-po-gmu/": {
+  "date": "2026-12-22",
+  "hash": "650e30524313cfbdb7e406c0ac99d80b"
+ },
+ "/kursovaya-po-gostinichnomu-delu/": {
+  "date": "2026-12-22",
+  "hash": "09697d947270abc200317cdb34f38940"
+ },
+ "/kursovaya-po-grazhdanskomu-pravu/": {
+  "date": "2026-12-22",
+  "hash": "882a122defcf5577799b2fc1cf4b5bef"
+ },
+ "/kursovaya-po-informacionnoy-bezopasnosti/": {
+  "date": "2026-12-22",
+  "hash": "830155597cd3ad27718aebbc173ce4e1"
+ },
  "/kursovaya-po-informatike/": {
   "date": "2026-12-22",
   "hash": "3ddb87793038b0feab8bfa02ba679959"
+ },
+ "/kursovaya-po-istorii/": {
+  "date": "2026-12-22",
+  "hash": "54af26f98feebb943f9bbc48372df912"
+ },
+ "/kursovaya-po-literature/": {
+  "date": "2026-12-22",
+  "hash": "4993a6b8ea05dcf27f1b8941e3c2a45f"
+ },
+ "/kursovaya-po-logistike/": {
+  "date": "2026-12-22",
+  "hash": "7a2965f46625b5eeeb1be169b3550ec5"
+ },
+ "/kursovaya-po-logopedii/": {
+  "date": "2026-12-22",
+  "hash": "4eb2fa7122e163326b7ba455e5c935bf"
  },
  "/kursovaya-po-marketingu/": {
   "date": "2026-12-22",
@@ -39,13 +107,29 @@
   "date": "2026-12-22",
   "hash": "b369a793410715d5f2148637136de85d"
  },
+ "/kursovaya-po-metrologii/": {
+  "date": "2026-12-22",
+  "hash": "7e0a71ddfc3eabd9f9aa6de7f727c6bc"
+ },
+ "/kursovaya-po-nalogam/": {
+  "date": "2026-12-22",
+  "hash": "bd13c8f102f4cd1f7035afab2d2fe0a1"
+ },
  "/kursovaya-po-pedagogike/": {
   "date": "2026-12-22",
   "hash": "5fae30b1258a1984be57566f636c3592"
  },
+ "/kursovaya-po-povarskomu-delu/": {
+  "date": "2026-12-22",
+  "hash": "dbed016c0616c1047678a012c1b89b48"
+ },
  "/kursovaya-po-pravu/": {
   "date": "2026-12-22",
   "hash": "1bf3db6d85b33df15f5881a3aec09734"
+ },
+ "/kursovaya-po-processam-i-apparatam/": {
+  "date": "2026-12-22",
+  "hash": "f0863c5ef0cca4c866f03e17e926a927"
  },
  "/kursovaya-po-psihologii/": {
   "date": "2026-12-22",
@@ -55,9 +139,49 @@
   "date": "2026-12-22",
   "hash": "4c2e905a495f858a0e173e973ee0a6d6"
  },
+ "/kursovaya-po-socialnoy-rabote/": {
+  "date": "2026-12-22",
+  "hash": "ac7b49113a42f8dfc1bf45601ee1900c"
+ },
+ "/kursovaya-po-sociologii/": {
+  "date": "2026-12-22",
+  "hash": "6f3040c3230031fa4ec58cd16774f273"
+ },
+ "/kursovaya-po-statistike/": {
+  "date": "2026-12-22",
+  "hash": "be25d7a053f7dd9dffe4e4f1e9dfd9e0"
+ },
+ "/kursovaya-po-stroitelstvu/": {
+  "date": "2026-12-22",
+  "hash": "b601bae4ff5eee7256544758d479cb71"
+ },
  "/kursovaya-po-tehnologii/": {
   "date": "2026-12-22",
   "hash": "48d848cefb815c12fd183419a9906065"
+ },
+ "/kursovaya-po-teorii-gosudarstva-i-prava/": {
+  "date": "2026-12-22",
+  "hash": "5374aa22e3442d9b9a064f29b42e1094"
+ },
+ "/kursovaya-po-tovarovedeniyu/": {
+  "date": "2026-12-22",
+  "hash": "a252a97fd2404e4a56f195ac1cccb408"
+ },
+ "/kursovaya-po-trudovomu-pravu/": {
+  "date": "2026-12-22",
+  "hash": "8eab8e3bbc0b143bf4c65650bcfcb1c0"
+ },
+ "/kursovaya-po-ugolovnomu-pravu/": {
+  "date": "2026-12-22",
+  "hash": "c172d78dcb12b836326489dc8b126962"
+ },
+ "/kursovaya-po-upravleniyu-personalom/": {
+  "date": "2026-12-22",
+  "hash": "f8aced2851be877a5a4621b5393d5dab"
+ },
+ "/kursovaya-po-zemleustroystvu/": {
+  "date": "2026-12-22",
+  "hash": "382320bb8d84e4c4246b93fc19aabb08"
  },
  "/kursovaya-rabota/": {
   "date": "2026-12-22",
@@ -69,7 +193,7 @@
  },
  "/novosibirsk/": {
   "date": "2026-12-22",
-  "hash": "d73053c82112b0e998bb77894a9f346e"
+  "hash": "103bb90fe6a52a122d35b9b97475d62a"
  },
  "/otchet-po-praktike/": {
   "date": "2026-12-22",
@@ -78,6 +202,10 @@
  "/politika/": {
   "date": "2026-12-20",
   "hash": "7f19686ab217bc0e4f444485474eba3a"
+ },
+ "/predmety/": {
+  "date": "2026-12-22",
+  "hash": "bb3070db67b5ebc3630300239cb9e0e4"
  },
  "/prezentaciya/": {
   "date": "2026-12-20",

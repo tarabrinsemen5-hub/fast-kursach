@@ -21,7 +21,7 @@ import glob, hashlib, html, json, os, re, datetime
 
 import sys
 sys.dont_write_bytecode = True
-import cities
+import cities, predmety
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -211,6 +211,7 @@ FOOTER = '''<footer>
           <a href="/kursovaya-po-tehnologii/">Технология</a>
           <a href="/kursovaya-po-marketingu/">Маркетинг</a>
           <a href="/kursovaya-po-sestrinskomu-delu/">Сестринское дело</a>
+          <a href="/predmety/">Все предметы</a>
         </nav>
         <p class="foot-h">Статьи</p>
         <nav class="services" aria-label="Статьи">
@@ -312,6 +313,7 @@ def main():
     pages = [read_src(p) for p in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html')))]
     base = next(p for p in pages if p[0]['path'] == '/')
     pages += [cities.build(k, CONFIG['cities'][k]['channel'], *base) for k in live_cities()]
+    pages += predmety.pages()
     for meta, ld, body in pages:
         out = page(meta, ld, body)
         rel = meta['path'].strip('/')
