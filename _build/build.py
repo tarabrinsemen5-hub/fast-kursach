@@ -12,9 +12,16 @@
   <!--@works ids=1,2-->   выбранные посты
   <!--@reviews N-->       отзывы из канала
 
+Городские версии главной описаны в _build/cities.py, канал города задаётся в
+_src/config.json (cities). Пока канал пустой, страница города не публикуется.
+
 Запуск: python3 _build/build.py   (из корня репозитория)
 """
 import glob, hashlib, html, json, os, re, datetime
+
+import sys
+sys.dont_write_bytecode = True
+import cities
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -36,6 +43,10 @@ def esc(s):
 CONFIG = json.load(open(os.path.join(SRC, 'config.json')))
 works = json.load(open(os.path.join(SRC, 'works.json')))
 reviews = json.load(open(os.path.join(SRC, 'reviews.json')))
+
+
+def live_cities():
+    return [k for k, v in CONFIG.get('cities', {}).items() if v.get('channel')]
 
 
 def works_html(arg):
@@ -185,6 +196,7 @@ FOOTER = '''<footer>
           <a href="/prezentaciya/">Презентация и речь</a>
           <a href="/kontrolnaya-rabota/">Контрольная и эссе</a>
           <a href="/kursovaya-biysk/">Курсовая в Бийске</a>
+          <!--@cities-->
           <a href="/primery-rabot/">Примеры работ</a>
         </nav>
         <p class="foot-h">Курсовые по предметам</p>
@@ -231,14 +243,18 @@ ym(114808650,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 
 
 def page(meta, ld, body):
-    home = meta['path'] == '/'
+    home = meta['path'] == '/' or bool(meta.get('city'))
+    city = f' data-city="{esc(meta["city"])}"' if meta.get('city') else ''
+    channel = meta.get('channel')
+    foot = FOOTER.replace('<!--@cities-->', ''.join(f'<a href="/{k}/">{cities.CITIES[k]["link"]}</a>' for k in live_cities()))
+    if channel: foot = foot.replace('https://t.me/fast_kursach', channel)
     url = SITE + meta['path']
     css = f'/assets/css/site.css?v={ver("/assets/css/site.css")}'
     scripts = [f'/assets/js/site.js?v={ver("/assets/js/site.js")}'] + [f'{s}?v={ver(s)}' for s in meta.get('scripts', [])]
     pre = meta.get('preload', '')
     noindex = '<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''
     return f'''<!doctype html>
-<html lang="ru"{(' data-lead="' + esc(CONFIG['lead_endpoint']) + '"') if CONFIG.get('lead_endpoint') else ''}>
+<html lang="ru"{(' data-lead="' + esc(CONFIG['lead_endpoint']) + '"') if CONFIG.get('lead_endpoint') else ''}{city}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -270,7 +286,7 @@ def page(meta, ld, body):
 <noscript><div><img src="https://mc.yandex.ru/watch/114808650" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 {nav(home)}
 {expand(body).strip().replace('</main>', ('' if home or meta.get('no_quick') else quick_section(meta) + chr(10)) + '</main>')}
-{FOOTER}
+{foot}
 {sheet(meta)}
 <div class="mob-bar" id="mobBar"><a href="#zayavka" class="btn btn-primary" data-quick>Оставить заявку</a><a href="{CURATOR}" target="_blank" rel="noopener" class="btn btn-line mob-tg" aria-label="Написать куратору в Telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg></a></div>
 {COOKIE}
@@ -293,8 +309,10 @@ def main():
     lm_path = os.path.join(SRC, 'lastmod.json')
     lastmod = json.load(open(lm_path)) if os.path.exists(lm_path) else {}
     urls = []
-    for src in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html'))):
-        meta, ld, body = read_src(src)
+    pages = [read_src(p) for p in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html')))]
+    base = next(p for p in pages if p[0]['path'] == '/')
+    pages += [cities.build(k, CONFIG['cities'][k]['channel'], *base) for k in live_cities()]
+    for meta, ld, body in pages:
         out = page(meta, ld, body)
         rel = meta['path'].strip('/')
         dst = os.path.join(ROOT, rel, 'index.html') if rel else os.path.join(ROOT, 'index.html')

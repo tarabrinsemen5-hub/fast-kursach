@@ -170,7 +170,8 @@
         form.querySelector('.qf-fail').hidden = true;
         if (form.website.value || Date.now() - t0 < 2500) return; // боты
         var btn = form.querySelector('.qf-send'); btn.disabled = true; btn.classList.add('busy');
-        var data = { type: ny ? type + ' (новогодняя скидка ' + root.getAttribute('data-sale') + '%)' : type, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: false, sale: ny ? +root.getAttribute('data-sale') : 0, page: location.pathname, ref: document.referrer.slice(0, 200) };
+        var city = root.getAttribute('data-city'), work = type + (city ? ', ' + city : '');
+        var data = { type: ny ? work + ' (новогодняя скидка ' + root.getAttribute('data-sale') + '%)' : work, subject: subj, deadline: dl, comment: com, messenger: msg, contact: val, ny: false, sale: ny ? +root.getAttribute('data-sale') : 0, page: location.pathname, ref: document.referrer.slice(0, 200) };
         // самолётик улетает сразу, заявка уходит параллельно: Apps Script отвечает 2–6 секунд
         form.querySelector('[data-where]').textContent = msg === 'Звонок' ? 'или позвонит' : 'в ' + msg;
         var ok = form.querySelector('.qf-ok'), failed = false;
@@ -194,6 +195,7 @@
 
       function tgText() {
         var lines = ['Здравствуйте! Заявка с сайта.', '', 'Работа: ' + type, 'Предмет и тема: ' + (subj || 'напишу в чате'), 'Срок: ' + dl];
+        if (root.getAttribute('data-city')) lines.push('Город: ' + root.getAttribute('data-city'));
         if (com) lines.push('Ещё: ' + com);
         if (ny) lines.push('Новогодняя скидка ' + root.getAttribute('data-sale') + '%');
         lines.push('', 'Методичку пришлю следующим сообщением.');
