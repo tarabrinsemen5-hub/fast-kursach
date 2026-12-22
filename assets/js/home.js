@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
 const priceEl = document.getElementById('price'), preEl = document.getElementById('pre'), noteEl = document.getElementById('priceNote'), refEl = document.getElementById('ref');
-let base = 1500, urgent = false, shown = 1500;
+let base = 2000, urgent = false, shown = 2000;
 const fmtR = v => v.toLocaleString('ru-RU') + ' ₽';
 function calc() {
   const nyOn = root.classList.contains('ny') && !root.classList.contains('ny-after');
